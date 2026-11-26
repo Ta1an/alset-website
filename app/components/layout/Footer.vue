@@ -4,7 +4,7 @@ const content = useContent();
 </script>
 
 <template>
-  <footer class="bg-navy relative shadow-s flex flex-col  py-4 px-5 sm:py-3 sm:px-8 md:py-6 md:px-[8%] lg:py-8 lg:px-[10%]">
+  <footer class="relative shadow-s flex flex-col  py-4 px-5 sm:py-3 sm:px-8 md:py-6 md:px-[8%] lg:py-8 lg:px-[10%]">
       <!-- Main footer -->
       <div
         class="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-12"

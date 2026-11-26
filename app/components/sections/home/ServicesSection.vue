@@ -2,79 +2,98 @@
 const content = useContent();
 const localePath = useLocalePath();
 
-const home = computed(() => content.value.home)
-const services = computed(() => content.value.services);
+const home = computed(() => content.value.home);
 </script>
 
 <template>
-  <section class="flex flex-col gap-12 text-center">
+  <section class="flex flex-col gap-12">
     <!-- Section heading -->
-    <div class="mx-auto max-w-3xl">
-      <SharedEyebrow :text="services.eyebrow" />
+    <div class="max-w-3xl">
+      <SharedEyebrow :text="home.servicesSection.eyebrow" />
+
       <h2 class="mb-6">
-        {{ services.title }}
+        {{ home.servicesSection.title }}
       </h2>
 
-      <p
-        class="mx-auto"
-      >
-        {{ services.subtitle }}
+      <p class="max-w-2xl">
+        {{ home.servicesSection.subtitle }}
       </p>
     </div>
 
     <!-- Services grid -->
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <div
-        v-for="sv in home.services"
+        v-for="(sv, index) in home.services"
         :key="sv.title"
-        class="card cursor-pointer group relative flex flex-col gap-4 border border-transparent transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-m"
+        class="group relative isolate overflow-hidden rounded-2xl border p-6 sm:p-7 flex flex-col gap-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-m"
         :class="
-          sv === home.services[0]
-            ? 'sm:col-span-2 lg:col-span-2 bg-primary/15'
-            : 'bg-bg hover:bg-bg-light'
+          index === 0
+            ? 'sm:col-span-2 lg:col-span-2 bg-[var(--accent-light)] border-[var(--accent-border)]'
+            : 'bg-white border-[var(--border)] hover:border-[var(--accent-border)]'
         "
       >
+        <!-- Decorative element -->
+        <div
+          v-if="index === 0"
+          class="absolute -right-16 -top-20 w-64 h-64 rounded-full border border-[var(--accent-border)]/50 pointer-events-none"
+        />
+
+        <div
+          v-if="index === 0"
+          class="absolute -right-8 -top-12 w-48 h-48 rounded-full border border-[var(--accent-border)]/40 pointer-events-none"
+        />
+
         <!-- Card header -->
-        <div class="relative z-10 flex items-start justify-between">
-          <!-- Icon -->
+        <div class="relative z-10 flex items-center justify-between">
           <div
-            class="flex h-12 w-12 items-center justify-center rounded-xl bg-bg-light shadow-s text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white"
+            class="flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-110"
+            :class="
+              index === 0
+                ? 'bg-[var(--accent)] text-white'
+                : 'bg-[var(--bg)] text-primary group-hover:bg-[var(--accent)] group-hover:text-white'
+            "
           >
-            <Icon
-              :name="sv.icon"
-              class="h-6 w-6 transition-transform duration-300 group-hover:scale-105"
-            />
+            <Icon :name="sv.icon" class="h-7 w-7" />
           </div>
 
-          <!-- Number -->
           <span
-            class="text-xs font-semibold tracking-wider text-text-muted transition-colors duration-300 group-hover:text-primary"
+            class="text-sm font-semibold tracking-widest transition-colors duration-300"
+            :class="
+              index === 0
+                ? 'text-[var(--accent-hover)]'
+                : 'text-text-muted group-hover:text-[var(--accent)]'
+            "
           >
-            {{ String(home.services.indexOf(sv) + 1).padStart(2, "0") }}
+            {{ String(index + 1).padStart(2, "0") }}
           </span>
         </div>
 
         <!-- Card content -->
-        <div class="relative z-10">
-          <h4
-            class="mb-2 transition-colors duration-300 group-hover:text-primary"
+        <div class="relative z-10 max-w-xl">
+          <h3
+            class="font-heading font-semibold mb-3 transition-colors duration-300"
             :class="
-              sv === home.services[0]
-                ? 'max-w-md text-xl sm:text-2xl'
-                : 'text-[17px]'
+              index === 0
+                ? 'text-2xl sm:text-3xl text-navy'
+                : 'text-xl text-navy group-hover:text-[var(--accent-hover)]'
             "
           >
             {{ sv.title }}
-          </h4>
+          </h3>
 
-          <p class="text-sm leading-relaxed">
+          <p class="text-sm sm:text-base leading-relaxed text-text-muted">
             {{ sv.d }}
           </p>
         </div>
 
         <!-- Bottom accent -->
         <div
-          class="relative z-10 mt-auto h-px w-0 bg-primary/50 transition-all duration-500 group-hover:w-full"
+          class="relative z-10 mt-auto h-[2px] w-10 rounded-full transition-all duration-500 group-hover:w-full"
+          :class="
+            index === 0
+              ? 'bg-[var(--accent)]'
+              : 'bg-[var(--border)] group-hover:bg-[var(--accent)]'
+          "
         />
       </div>
     </div>

@@ -1,40 +1,43 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+
+
 :root {
   /* Backgrounds */
   --bg-dark: hsl(214, 38%, 93%);
   --bg: hsl(214, 38%, 97%);
   --bg-light: #ffffff;
-  --surface: hsl(0, 0%, 97%);
+  --surface: #E9EEF4;
 
   /* Typography */
-  --text: hsl(215, 70%, 20%);
-  --text-muted: #5b6b82;
+  --text: #192F50;
+  --text-muted: #5B6B82;
 
-  /* Brand */
-  --navy: hsl(215, 70%, 20%);
+  --secondary: hsl(215, 70%, 20%);
   --primary: hsl(215, 55%, 35%);
 
-  /* Borders */
-  --border: hsl(214, 35%, 80%);
+  /* Accent - Warm Gold */
+  --accent: #C99543;
+  --accent-hover: #AC792F;
 
-  /* Decorative gradient — used on the hero quote panel and CTA banners */
+  /* Borders */
+  --border: #CCD7E4;
+
+  /* Gradients */
   --gradient: linear-gradient(
     120deg,
-    var(--navy) 0%,
-    var(--primary) 55%,
-    var(--accent-teal) 100%
+    var(--primary) 0%,
+    var(--secondary) 50%
   );
 
-  /* Legacy compatibility */
-  --color-gradient: var(--gradient);
-
-  /* Shadows (tinted with --text, not neutral black) */
-  --s-s: 0 4px 16px rgb(34 49 71 / 0.15);
-  --s-m: 0 8px 28px rgb(34 49 71 / 0.35);
-  --s-l: 0 16px 40px rgb(34 49 71 / 0.45);
+   /* Shadows */
+  --s-s: 0 4px 16px rgb(34 49 71 / 0.12);
+  --s-m: 0 8px 28px rgb(34 49 71 / 0.18);
+  --s-l: 0 16px 40px rgb(34 49 71 / 0.24);
 }
+
+
 
 /* =========================================
    Tailwind Theme
@@ -49,11 +52,14 @@
 
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
-  --color-ink: var(--text);
 
-  --color-navy: var(--navy);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
   --color-border: var(--border);
+
+   --color-gradient: var(--gradient);
 
   /* Shadows */
   --shadow-s: var(--s-s);
@@ -166,18 +172,22 @@
   .button {
     @apply inline-flex items-center gap-2
            justify-center rounded-lg
-           px-7 py-4 text-white font-medium
+           px-7 py-4 font-medium
            leading-none;
 
     font-family: var(--font-heading);
   }
 
+  .btn-accent {
+    @apply bg-accent shadow-s transition-all duration-300 hover:bg-accent-hover;
+  } 
+
   .btn-primary {
-    @apply bg-primary shadow-s hover:bg-navy transition-all duration-300;
+    @apply bg-primary text-white shadow-s transition-all duration-300 hover:bg-secondary;
   } 
 
   .btn-outline {
-    @apply text-primary bg-transparent border border-primary hover:bg-primary hover:text-white transition-all duration-300;
+    @apply bg-transparent border border-primary hover:bg-primary hover:text-white transition-all duration-300;
   }
 }
 

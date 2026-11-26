@@ -6,6 +6,7 @@ const content = useContent();
 
 const links = computed(() => [
   { to: localePath("/"), label: content.value.nav.home },
+  { to: localePath("/registration"), label: content.value.nav.registration },
   { to: localePath("/about"), label: content.value.nav.about },
   { to: localePath("/services"), label: content.value.nav.services },
   { to: localePath("/how-it-works"), label: content.value.nav.how },
