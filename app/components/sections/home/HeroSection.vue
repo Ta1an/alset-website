@@ -36,14 +36,12 @@ const images = [
 
 <template>
   <section
-    class="top-section relative overflow-hidden flex flex-col gap-10 lg:gap-12"
+    class="top-section overflow-hidden flex flex-col gap-10 lg:gap-12"
   >
     <!-- Main hero -->
-    <div
-      class="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-4"
-    >
+    <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-8">
       <!-- Left content -->
-      <div class="relative z-10 flex flex-col items-start">
+      <div class="flex flex-col items-start">
         <SharedEyebrow :text="home.eyebrow" class="mb-6" />
 
         <h1
@@ -73,15 +71,30 @@ const images = [
             {{ home.secondary }}
           </NuxtLink>
         </div>
+
+        <div class="grid grid-cols-3 gap-4 border-t border-border pt-6 mt-8">
+          <div
+            v-for="(stat, index) in home.stats"
+            :key="index"
+            class="flex flex-col gap-1"
+          >
+            <span
+              class="text-2xl sm:text-3xl font-heading font-semibold text-navy"
+            >
+              {{ stat.n }}
+            </span>
+
+            <span class="text-xs sm:text-sm leading-relaxed text-text-muted">
+              {{ stat.l }}
+            </span>
+          </div>
+        </div>
       </div>
 
-
       <!-- Right visual -->
-      <div
-        class="md:grid grid-cols-2 gap-3 hidden"
-      >
+      <div class="md:grid grid-cols-2 gap-3 hidden">
         <!-- Main image: spans two columns -->
-        <div class="relative col-span-2 overflow-hidden rounded-3xl group">
+        <div class="relative col-span-2 overflow-hidden rounded-3xl shadow-m group">
           <img
             :src="images[0]?.src"
             :alt="images[0]?.alt"
@@ -94,7 +107,7 @@ const images = [
         <div
           v-for="img in images.slice(1)"
           :key="img.src"
-          class="relative overflow-hidden rounded-2xl group"
+          class="relative overflow-hidden rounded-2xl group shadow-m"
         >
           <img
             :src="img.src"
@@ -107,7 +120,9 @@ const images = [
     </div>
 
     <!-- Pillars -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border-y border-border/70">
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border-y border-border/70"
+    >
       <div
         v-for="(p, index) in home.pillars"
         :key="p.title"
@@ -117,12 +132,12 @@ const images = [
         }"
       >
         <div
-          class="shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"
+          class="shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shadow-md"
         >
           <Icon :name="p.icon" class="text-accent text-3xl" />
         </div>
 
-        <div class="min-w-0">
+        <div>
           <h4 class="font-heading font-semibold text-navy mb-1">
             {{ p.title }}
           </h4>
@@ -130,18 +145,6 @@ const images = [
           <p class="text-sm text-text-muted leading-relaxed">
             {{ p.desc }}
           </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Statistics -->
-  <section class="bg-surface py-12 shadow-s">
-    <div class="flex items-center justify-evenly flex-wrap gap-8">
-      <div v-for="s in home.stats" :key="s.l" class="text-center">
-        <h3 >{{ s.n }}</h3>
-        <div class="text-sm text-text-muted mt-1">
-          {{ s.l }}
         </div>
       </div>
     </div>

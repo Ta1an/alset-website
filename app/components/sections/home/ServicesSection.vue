@@ -6,10 +6,10 @@ const home = computed(() => content.value.home);
 </script>
 
 <template>
-  <section class="flex flex-col gap-12">
+  <section class="flex flex-col gap-12 bg-surface shadow-m">
     <!-- Section heading -->
-    <div class="max-w-3xl">
-      <SharedEyebrow :text="home.servicesSection.eyebrow" />
+    <div class="flex flex-col items-start">
+      <SharedEyebrow :text="home.servicesSection.eyebrow" class="mb-6" />
 
       <h2 class="mb-6">
         {{ home.servicesSection.title }}
@@ -25,32 +25,32 @@ const home = computed(() => content.value.home);
       <div
         v-for="(sv, index) in home.services"
         :key="sv.title"
-        class="group relative isolate overflow-hidden rounded-2xl border p-6 sm:p-7 flex flex-col gap-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-m"
+        class="group relative isolate overflow-hidden rounded-2xl border p-6 sm:p-7 flex flex-col gap-6 shadow-s transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-m"
         :class="
           index === 0
-            ? 'sm:col-span-2 lg:col-span-2 bg-[var(--accent-light)] border-[var(--accent-border)]'
-            : 'bg-white border-[var(--border)] hover:border-[var(--accent-border)]'
+            ? 'sm:col-span-2 lg:col-span-2 bg-accent-light border-accent-border'
+            : 'bg-bg border-border hover:border-accent-border'
         "
       >
         <!-- Decorative element -->
         <div
           v-if="index === 0"
-          class="absolute -right-16 -top-20 w-64 h-64 rounded-full border border-[var(--accent-border)]/50 pointer-events-none"
+          class="absolute -right-16 -top-20 w-64 h-64 rounded-full border border-accent-border/50 pointer-events-none"
         />
 
         <div
           v-if="index === 0"
-          class="absolute -right-8 -top-12 w-48 h-48 rounded-full border border-[var(--accent-border)]/40 pointer-events-none"
+          class="absolute -right-8 -top-12 w-48 h-48 rounded-full border border-accent-border/40 pointer-events-none"
         />
 
         <!-- Card header -->
         <div class="relative z-10 flex items-center justify-between">
           <div
-            class="flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-110"
+            class="flex h-14 w-14 shadow-md items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-110"
             :class="
               index === 0
-                ? 'bg-[var(--accent)] text-white'
-                : 'bg-[var(--bg)] text-primary group-hover:bg-[var(--accent)] group-hover:text-white'
+                ? 'bg-accent text-white'
+                : 'bg-bg-light text-primary group-hover:bg-accent group-hover:text-white'
             "
           >
             <Icon :name="sv.icon" class="h-7 w-7" />
@@ -60,8 +60,8 @@ const home = computed(() => content.value.home);
             class="text-sm font-semibold tracking-widest transition-colors duration-300"
             :class="
               index === 0
-                ? 'text-[var(--accent-hover)]'
-                : 'text-text-muted group-hover:text-[var(--accent)]'
+                ? 'text-accent'
+                : 'text-text-muted group-hover:text-accent-hover'
             "
           >
             {{ String(index + 1).padStart(2, "0") }}
@@ -75,7 +75,7 @@ const home = computed(() => content.value.home);
             :class="
               index === 0
                 ? 'text-2xl sm:text-3xl text-navy'
-                : 'text-xl text-navy group-hover:text-[var(--accent-hover)]'
+                : 'text-xl text-navy group-hover:text-accent-border'
             "
           >
             {{ sv.title }}
@@ -88,26 +88,10 @@ const home = computed(() => content.value.home);
 
         <!-- Bottom accent -->
         <div
-          class="relative z-10 mt-auto h-[2px] w-10 rounded-full transition-all duration-500 group-hover:w-full"
-          :class="
-            index === 0
-              ? 'bg-[var(--accent)]'
-              : 'bg-[var(--border)] group-hover:bg-[var(--accent)]'
-          "
+          class="relative z-10 mt-auto h-0.5 w-10 rounded-full transition-all duration-500 group-hover:w-full"
+          :class="index === 0 ? 'bg-accent' : 'bg-border group-hover:bg-accent'"
         />
       </div>
-    </div>
-
-    <!-- All services button -->
-    <div class="text-center">
-      <NuxtLink :to="localePath('/services')" class="button btn-outline group">
-        {{ home.servicesButton }}
-
-        <Icon
-          name="tabler:arrow-right"
-          class="text-base transition-transform duration-300 group-hover:translate-x-1"
-        />
-      </NuxtLink>
     </div>
   </section>
 </template>

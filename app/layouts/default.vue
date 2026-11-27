@@ -3,6 +3,7 @@ import { motion } from "motion-v";
 const route = useRoute();
 </script>
 <template>
+  <SharedBackground />
   <LayoutHeader />
 
   <motion.main

@@ -1,43 +1,38 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
-
-
 :root {
   /* Backgrounds */
   --bg-dark: hsl(214, 38%, 93%);
   --bg: hsl(214, 38%, 97%);
   --bg-light: #ffffff;
-  --surface: #E9EEF4;
+  --surface: #e9eef4;
 
   /* Typography */
-  --text: #192F50;
-  --text-muted: #5B6B82;
+  --text: #192f50;
+  --text-muted: #5b6b82;
+  --text-light-muted: #aec0da;
 
   --secondary: hsl(215, 70%, 20%);
   --primary: hsl(215, 55%, 35%);
 
   /* Accent - Warm Gold */
-  --accent: #C99543;
-  --accent-hover: #AC792F;
+  --accent: oklch(70.426% 0.11645 76.081);
+  --accent-hover: oklch(61.43% 0.10923 72.93);
+  --accent-light: oklch(95.821% 0.02943 80.628);
+  --accent-border: oklch(84.759% 0.05218 80.457);
 
   /* Borders */
-  --border: #CCD7E4;
+  --border: #ccd7e4;
 
   /* Gradients */
-  --gradient: linear-gradient(
-    120deg,
-    var(--primary) 0%,
-    var(--secondary) 50%
-  );
+  --gradient: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 50%);
 
-   /* Shadows */
+  /* Shadows */
   --s-s: 0 4px 16px rgb(34 49 71 / 0.12);
   --s-m: 0 8px 28px rgb(34 49 71 / 0.18);
   --s-l: 0 16px 40px rgb(34 49 71 / 0.24);
 }
-
-
 
 /* =========================================
    Tailwind Theme
@@ -52,14 +47,17 @@
 
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
+  --color-text-light-muted: var(--text-light-muted);
 
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-accent-border: var(--accent-border);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-border: var(--border);
 
-   --color-gradient: var(--gradient);
+  --color-gradient: var(--gradient);
 
   /* Shadows */
   --shadow-s: var(--s-s);
@@ -128,7 +126,6 @@
     font-weight: 500;
     font-size: clamp(2.75rem, 4vw, 5rem);
     line-height: 1.1;
-
   }
 
   h2 {
@@ -180,11 +177,11 @@
 
   .btn-accent {
     @apply bg-accent shadow-s transition-all duration-300 hover:bg-accent-hover;
-  } 
+  }
 
   .btn-primary {
     @apply bg-primary text-white shadow-s transition-all duration-300 hover:bg-secondary;
-  } 
+  }
 
   .btn-outline {
     @apply bg-transparent border border-primary hover:bg-primary hover:text-white transition-all duration-300;

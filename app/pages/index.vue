@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AdvantagesSection from "~/components/sections/home/AdvantagesSection.vue";
 import HeroSection from "~/components/sections/home/HeroSection.vue";
 import ProccessSection from "~/components/sections/home/ProccessSection.vue";
 import ServicesSection from "~/components/sections/home/ServicesSection.vue";
@@ -17,6 +18,7 @@ useHead(() => ({ title: `Alset Certification — ${content.value.nav.home}` }));
     <HeroSection />
     <ServicesSection />
     <ProccessSection />
+    <AdvantagesSection />
     <CTASection
       :title="home.ctaTitle"
       :description="home.ctaSub"
