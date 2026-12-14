@@ -14,7 +14,7 @@ const links = computed(() => [
 
 <template>
   <footer
-    class="relative bg-secondary shadow-s flex flex-col py-4 px-5 sm:py-3 sm:px-8 md:py-6 md:px-[8%] lg:py-8 lg:px-[10%]"
+    class="bg-secondary shadow-s flex flex-col py-8"
   >
     <!-- Main footer -->
     <div
@@ -62,13 +62,13 @@ const links = computed(() => [
           {{ content.footer.contactTitle }}
         </h3>
 
-        <p class="mt-3 max-w-xs text-sm leading-relaxed text-text-light-muted">
+        <p class="mt-6 max-w-xs text-sm leading-relaxed text-text-light-muted">
           {{ content.home.ctaSub }}
         </p>
 
         <NuxtLink
           :to="localePath('/contacts')"
-          class="group mt-6 inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-navy transition-colors duration-300 hover:bg-[#E8F1FA]"
+          class="button btn-secondary mt-6"
         >
           {{ content.footer.contactButton }}
 
@@ -84,11 +84,11 @@ const links = computed(() => [
     <div
       class="flex flex-col items-start justify-between gap-4 pt-7 sm:flex-row sm:items-center"
     >
-      <p class="m-0 text-[13px] text-[#7E92B0]">
+      <p class="m-0 text-[13px] text-text-light-muted">
         {{ content.footer.rights }}
       </p>
 
-      <span class="text-xs font-medium tracking-wide text-[#7E92B0]">
+      <span class="text-xs font-medium tracking-wide text-text-light-muted">
         ALSET CERTIFICATION
       </span>
     </div>

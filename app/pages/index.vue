@@ -14,15 +14,13 @@ useHead(() => ({ title: `Alset Certification — ${content.value.nav.home}` }));
 </script>
 
 <template>
-  <div>
-    <HeroSection />
-    <ServicesSection />
-    <ProccessSection />
-    <AdvantagesSection />
-    <CTASection
-      :title="home.ctaTitle"
-      :description="home.ctaSub"
-      :button-text="home.ctaBtn"
-    />
-  </div>
+  <HeroSection />
+  <ServicesSection />
+  <ProccessSection />
+  <AdvantagesSection />
+  <CTASection
+    :title="home.ctaTitle"
+    :description="home.ctaSub"
+    :button-text="home.ctaBtn"
+  />
 </template>

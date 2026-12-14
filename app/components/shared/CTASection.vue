@@ -16,7 +16,7 @@ const localePath = useLocalePath();
 <template>
   <section>
     <div
-      class="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-secondary to-primary p-7 shadow-m sm:p-10 md:flex-row md:items-center md:p-12 lg:p-14"
+      class="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-outer bg-linear-to-br from-secondary to-primary p-7 shadow-m sm:p-10 md:flex-row md:items-center md:p-12 lg:p-14"
     >
       <!-- Background decorations -->
       <div
@@ -40,8 +40,8 @@ const localePath = useLocalePath();
       />
 
       <!-- Content -->
-      <div class="max-w-2xl">
-        <h2 class="mb-4 text-white">
+      <div class="max-w-2xl flex flex-col gap-6">
+        <h2 class="text-white">
           {{ title }}
         </h2>
 
@@ -51,7 +51,7 @@ const localePath = useLocalePath();
       </div>
 
       <!-- CTA Button -->
-      <NuxtLink :to="localePath(to)" class="button btn-accent">
+      <NuxtLink :to="localePath(to)" class="button btn-secondary">
         {{ buttonText }}
 
         <Icon name="tabler:arrow-up-right" class="h-5 w-5" />

@@ -24,7 +24,7 @@ export const CONTENT: Record<Locale, any> = {
     },
 
     home: {
-      eyebrow: "Регистрация биологически активных добавок в Казахстане",
+      eyebrow: "Регистрация БАД-ов в Казахстане",
       titleBefore: "Помогаем зарегистрировать БАД в",
       titleHighlight: "Казахстане",
       titleAfter: "",
