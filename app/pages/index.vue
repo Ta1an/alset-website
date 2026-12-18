@@ -1,11 +1,6 @@
 <script setup lang="ts">
-import AdvantagesSection from "~/components/sections/home/AdvantagesSection.vue";
-import HeroSection from "~/components/sections/home/HeroSection.vue";
-import ProccessSection from "~/components/sections/home/ProccessSection.vue";
-import ServicesSection from "~/components/sections/home/ServicesSection.vue";
-import CTASection from "~/components/shared/CTASection.vue";
 const content = useContent();
-const home = computed(() => content.value.home);
+const home = computed(() => content.value.home.cta);
 
 useHead(() => ({ title: `Alset Certification — ${content.value.nav.home}` }));
 
@@ -14,13 +9,9 @@ useHead(() => ({ title: `Alset Certification — ${content.value.nav.home}` }));
 </script>
 
 <template>
-  <HeroSection />
-  <ServicesSection />
-  <ProccessSection />
-  <AdvantagesSection />
-  <CTASection
-    :title="home.ctaTitle"
-    :description="home.ctaSub"
-    :button-text="home.ctaBtn"
-  />
+  <SectionsHomeHeroSection />
+  <SectionsHomeServicesSection />
+  <SectionsHomeProccessSection />
+  <SectionsHomeAdvantagesSection />
+  <SharedCTASection v-bind="home" />
 </template>

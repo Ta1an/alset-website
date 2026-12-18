@@ -1,60 +1,29 @@
 <script setup lang="ts">
 const localePath = useLocalePath();
+const content = useContent();
 
-const advantages = [
-  {
-    n: "01",
-    icon: "tabler:clipboard-check",
-    title: "Комплексное сопровождение",
-    description:
-      "От первичной консультации и анализа продукта до получения свидетельства о государственной регистрации.",
-  },
-  {
-    n: "02",
-    icon: "tabler:file-check",
-    title: "Работа с документацией",
-    description:
-      "Помогаем подготовить и проверить документы, необходимые для прохождения процедуры регистрации.",
-  },
-  {
-    n: "03",
-    icon: "tabler:flask",
-    title: "Организация испытаний",
-    description:
-      "Содействуем в организации необходимых лабораторных исследований с учётом особенностей продукции.",
-  },
-  {
-    n: "04",
-    icon: "tabler:messages",
-    title: "Поддержка на каждом этапе",
-    description:
-      "Консультируем по возникающим вопросам и помогаем ориентироваться в процессе регистрации.",
-  },
-];
+const home = computed(() => content.value.home.advantages);
 </script>
 
 <template>
   <section
-    class="relative isolate overflow-hidden grid grid-cols-1 lg:grid-cols-2 lg:items-center"
+    class="grid grid-cols-1 lg:grid-cols-2 section-gap bg-surface shadow-m"
   >
     <!-- Left content -->
-    <div class="flex flex-col gap-6 items-start">
-      <SharedEyebrow text="Почему Alset Certification" />
+    <div class="flex flex-col content-gap items-start">
+      <div class="flex flex-col gap-3 sm:gap-4">
+        <SharedEyebrow :text="home.eyebrow" />
 
-      <h2>
-        Регистрация БАД с профессиональным
-        <span class="text-primary">сопровождением</span>
-      </h2>
+        <h2>
+          {{ home.title }}
+          <span class="text-primary">{{ home.titleHighlight }}</span>
+        </h2>
 
-      <p class="max-w-xl">
-        Помогаем разобраться в требованиях, подготовить необходимые документы и
-        пройти процедуру государственной регистрации с поддержкой на каждом
-        этапе.
-      </p>
+        <p class="max-w-xl">{{ home.subtitle }}</p>
+      </div>
 
       <NuxtLink :to="localePath('/contacts')" class="button btn-primary group">
-        Получить консультацию
-
+        {{ home.ctaBtn }}
         <Icon
           name="tabler:arrow-up-right"
           class="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -70,18 +39,18 @@ const advantages = [
         </div>
 
         <p class="max-w-xs text-sm leading-relaxed text-text-muted">
-          Сопровождение с учётом особенностей вашей продукции
+          {{ home.note }}
         </p>
       </div>
     </div>
 
     <!-- Advantages grid -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="grid grid-cols-1 card-gap sm:grid-cols-2">
       <article
-        v-for="(item, index) in advantages"
+        v-for="(item, index) in home.advantages"
         :key="item.n"
-        class="card flex flex-col gap-4"
-        :class="index % 2 === 1 ? 'sm:translate-y-8' : ''"
+        class="card flex flex-col gap-3 sm:gap-4"
+        :class="Number(index) % 2 === 1 ? 'sm:translate-y-8' : ''"
       >
         <!-- Card header -->
         <div class="flex items-center justify-between">
@@ -97,7 +66,7 @@ const advantages = [
         </div>
 
         <!-- Card content -->
-        <div class="flex flex-1 flex-col gap-2">
+        <div class="flex flex-1 flex-col sm:gap-3 gap-2">
           <h3
             class="text-lg font-semibold leading-snug text-navy transition-colors duration-300 group-hover:text-accent-hover"
           >

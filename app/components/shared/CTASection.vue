@@ -1,8 +1,8 @@
 <script setup lang="ts">
 interface Props {
   title: string;
-  description: string;
-  buttonText: string;
+  subtitle: string;
+  btn: string;
   to?: string;
 }
 
@@ -46,15 +46,18 @@ const localePath = useLocalePath();
         </h2>
 
         <p class="max-w-xl text-text-light-muted">
-          {{ description }}
+          {{ subtitle }}
         </p>
       </div>
 
       <!-- CTA Button -->
-      <NuxtLink :to="localePath(to)" class="button btn-secondary">
-        {{ buttonText }}
+      <NuxtLink :to="localePath(to)" class="button btn-secondary group">
+        {{ btn }}
 
-        <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
+        <Icon
+          name="tabler:arrow-up-right"
+          class="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+        />
       </NuxtLink>
     </div>
   </section>

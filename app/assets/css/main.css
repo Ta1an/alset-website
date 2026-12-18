@@ -27,14 +27,11 @@
   --s-m: 0 8px 28px rgb(34 49 71 / 0.18);
   --s-l: 0 16px 40px rgb(34 49 71 / 0.24);
 
+  /* Layout */
   --page-padding: clamp(1rem, 5vw, 5rem);
-  --container-width: 1560px;
 
-  --page-gutter: max(
-    var(--page-padding),
-    calc((100% - var(--container-width)) / 2)
-  );
-  --card-padding: min(2rem, 6%);
+  --page-gutter: max(var(--page-padding), calc((100% - 1560px) / 2));
+  --card-padding: min(3rem, 6%);
 }
 
 /* =========================================
@@ -104,13 +101,11 @@
     color: var(--secondary);
   }
 
-  section, header, footer {
+  section,
+  header,
+  footer {
     padding-block: clamp(2rem, 4vw, 5rem);
     padding-inline: var(--page-gutter);
-  }
-
-  section { 
-    @apply flex flex-col gap-10 lg:gap-12;
   }
   h1,
   h2,
@@ -157,6 +152,21 @@
     font-size: clamp(1rem, 1.2vw, 1.125rem);
     line-height: 1.8;
   }
+}
+
+/* Расстояние между заголовком секции и контентом */
+@utility section-gap {
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* Расстояние между карточками в сетке */
+@utility card-gap {
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+/* Расстояние между элементами внутри блока */
+@utility content-gap {
+  gap: clamp(1rem, 2.5vw, 2.5rem);
 }
 
 /* =========================================

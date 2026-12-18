@@ -2,30 +2,30 @@
 const content = useContent();
 const localePath = useLocalePath();
 
-const home = computed(() => content.value.home);
+const home = computed(() => content.value.home.services);
 </script>
 
 <template>
-  <section class="bg-surface shadow-m">
+  <section class="bg-surface shadow-m flex flex-col section-gap">
     <!-- Section heading -->
-    <div class="flex flex-col items-start gap-6">
-      <SharedEyebrow :text="home.servicesSection.eyebrow" />
+    <div class="flex flex-col items-start gap-3 sm:gap-4">
+      <SharedEyebrow :text="home.eyebrow" />
 
       <h2>
-        {{ home.servicesSection.title }}
+        {{ home.title }}
       </h2>
 
       <p class="max-w-2xl">
-        {{ home.servicesSection.subtitle }}
+        {{ home.subtitle }}
       </p>
     </div>
 
     <!-- Services grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 card-gap">
       <div
         v-for="(sv, index) in home.services"
         :key="sv.title"
-        class="card flex flex-col gap-4"
+        class="card flex flex-col gap-3 sm:gap-4"
         :class="index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''"
       >
         <!-- Card header -->
@@ -37,16 +37,18 @@ const home = computed(() => content.value.home);
           </div>
 
           <span class="text-sm font-semibold tracking-widest">
-            {{ String(index + 1).padStart(2, "0") }}
+            {{ String(Number(index) + 1).padStart(2, "0") }}
           </span>
         </div>
-        <h3>
-          {{ sv.title }}
-        </h3>
+        <div class="flex flex-col gap-2 sm:gap-3">
+          <h3>
+            {{ sv.title }}
+          </h3>
 
-        <p>
-          {{ sv.d }}
-        </p>
+          <p>
+            {{ sv.d }}
+          </p>
+        </div>
       </div>
     </div>
   </section>

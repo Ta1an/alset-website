@@ -6,10 +6,10 @@ const content = useContent();
 
 const links = computed(() => [
   { to: localePath("/"), label: content.value.nav.home },
-  { to: localePath("/registration"), label: content.value.nav.registration },
-  { to: localePath("/about"), label: content.value.nav.about },
   { to: localePath("/services"), label: content.value.nav.services },
-  { to: localePath("/how-it-works"), label: content.value.nav.how },
+  { to: localePath("/about"), label: content.value.nav.about },
+  { to: localePath("/cases"), label: content.value.nav.cases },
+  { to: localePath("/articles"), label: content.value.nav.articles },
   { to: localePath("/contacts"), label: content.value.nav.contacts },
 ]);
 </script>
@@ -74,7 +74,7 @@ const links = computed(() => [
         target="_blank"
         rel="noopener"
       >
-        {{ content.cta.whatsapp }}
+        WhatsApp
       </a>
     </div>
   </header>

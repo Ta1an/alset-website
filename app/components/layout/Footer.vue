@@ -18,7 +18,7 @@ const links = computed(() => [
   >
     <!-- Main footer -->
     <div
-      class="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-[1fr_0.5fr_0.5fr] lg:gap-12"
+      class="grid grid-cols-1 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-[1fr_0.5fr_0.5fr] content-gap"
     >
       <!-- Brand -->
       <div>

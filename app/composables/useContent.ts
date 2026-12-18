@@ -4,15 +4,12 @@ export const CONTENT: Record<Locale, any> = {
   ru: {
     nav: {
       home: "Главная",
-      registration: "Регистрация БАД",
       services: "Услуги",
       about: "О компании",
-      how: "Как это работает",
-      faq: "FAQ",
+      cases: "Кейсы",
+      articles: "Полезные материалы",
       contacts: "Контакты",
     },
-
-    cta: { whatsapp: "WhatsApp" },
 
     footer: {
       description:
@@ -24,334 +21,348 @@ export const CONTENT: Record<Locale, any> = {
     },
 
     home: {
-      eyebrow: "Регистрация БАД-ов в Казахстане",
-      titleBefore: "Помогаем зарегистрировать БАД в",
-      titleHighlight: "Казахстане",
-      titleAfter: "",
-      subtitle:
-        "Сопровождаем регистрацию биологически активных добавок, помогаем с документацией и необходимыми испытаниями.",
-      primary: "Получить консультацию",
-      secondary: "Этапы регистрации",
+      hero: {
+        eyebrow: "Регистрация БАД-ов в Казахстане",
+        titleBefore: "Помогаем зарегистрировать БАД в",
+        titleHighlight: "Казахстане",
+        titleAfter: "",
+        subtitle:
+          "Сопровождаем регистрацию биологически активных добавок, помогаем с документацией и необходимыми испытаниями.",
+        primary: "Получить консультацию",
+        secondary: "Этапы регистрации",
 
-      pillars: [
-        {
-          icon: "tabler:clipboard-search",
-          title: "Анализируем",
-          desc: "Изучаем информацию о продукте, составе и документации.",
-        },
-        {
-          icon: "tabler:file-check",
-          title: "Подготавливаем",
-          desc: "Помогаем сформировать и проверить пакет необходимых документов.",
-        },
-        {
-          icon: "tabler:headset",
-          title: "Сопровождаем",
-          desc: "Координируем процесс регистрации и взаимодействие на его этапах.",
-        },
-      ],
+        pillars: [
+          {
+            icon: "tabler:clipboard-search",
+            title: "Анализируем",
+            desc: "Изучаем информацию о продукте, составе и документации.",
+          },
+          {
+            icon: "tabler:file-check",
+            title: "Подготавливаем",
+            desc: "Помогаем сформировать и проверить пакет необходимых документов.",
+          },
+          {
+            icon: "tabler:headset",
+            title: "Сопровождаем",
+            desc: "Координируем процесс регистрации и взаимодействие на его этапах.",
+          },
+        ],
 
-      ctaBar: {
-        label: "Какой БАД вы планируете зарегистрировать?",
-        placeholder: "Например: витаминный комплекс, пробиотик…",
-        button: "Обсудить продукт",
+        stats: [
+          { n: "30+", l: "компаний получили нашу поддержку" },
+          { n: "100+", l: "проведённых консультаций" },
+          { n: "10", l: "партнёрских лабораторий" },
+        ],
       },
 
-      stats: [
-        { n: "30+", l: "компаний получили нашу поддержку" },
-        { n: "100+", l: "проведённых консультаций" },
-        { n: "10", l: "партнёрских лабораторий" },
-      ],
-
-      servicesButton: "Все услуги",
-
-      servicesSection: {
+      services: {
         eyebrow: "Чем мы помогаем",
         title: "Сопровождение регистрации БАД и не только",
         subtitle:
           "Помогаем производителям и импортёрам пройти необходимые процедуры для выхода продукции на рынок Казахстана — от регистрации БАД до оформления документов о соответствии.",
+
+        services: [
+          {
+            icon: "tabler:shield-check",
+            title: "Государственная регистрация БАД",
+            d: "Сопровождаем процедуру получения СГР для биологически активных добавок, подлежащих государственной регистрации.",
+          },
+          {
+            icon: "tabler:clipboard-search",
+            title: "Консультации и анализ продукта",
+            d: "Изучаем состав, назначение и исходную информацию о продукте, помогаем определить возможные требования и дальнейшие шаги.",
+          },
+          {
+            icon: "tabler:file-text",
+            title: "Подготовка документации",
+            d: "Помогаем определить перечень необходимых документов, собрать и проверить материалы для соответствующих этапов.",
+          },
+          {
+            icon: "tabler:flask",
+            title: "Лабораторные испытания",
+            d: "Организуем необходимые лабораторные исследования с привлечением партнёрских лабораторий.",
+          },
+          {
+            icon: "tabler:file-check",
+            title: "Декларации и сертификаты соответствия",
+            d: "Сопровождаем оформление деклараций и сертификатов соответствия для продукции, к которой применяются соответствующие требования.",
+          },
+        ],
       },
 
-      services: [
-        {
-          icon: "tabler:shield-check",
-          title: "Государственная регистрация БАД",
-          d: "Сопровождаем процедуру получения СГР для биологически активных добавок, подлежащих государственной регистрации.",
-        },
-        {
-          icon: "tabler:clipboard-search",
-          title: "Консультации и анализ продукта",
-          d: "Изучаем состав, назначение и исходную информацию о продукте, помогаем определить возможные требования и дальнейшие шаги.",
-        },
-        {
-          icon: "tabler:file-text",
-          title: "Подготовка документации",
-          d: "Помогаем определить перечень необходимых документов, собрать и проверить материалы для соответствующих этапов.",
-        },
-        {
-          icon: "tabler:flask",
-          title: "Лабораторные испытания",
-          d: "Организуем необходимые лабораторные исследования с привлечением партнёрских лабораторий.",
-        },
-        {
-          icon: "tabler:file-check",
-          title: "Декларации и сертификаты соответствия",
-          d: "Сопровождаем оформление деклараций и сертификатов соответствия для продукции, к которой применяются соответствующие требования.",
-        },
-      ],
+      process: {
+        eyebrow: "Как мы работаем",
+        title: "Путь к регистрации БАД — шаг за шагом",
+        subtitle:
+          "Выстраиваем работу последовательно: изучаем продукт, определяем необходимые действия, помогаем подготовить документы и сопровождаем согласованные этапы процедуры.",
 
-      ctaTitle: "Планируете вывести БАД на рынок Казахстана?",
-      ctaSub:
-        "Расскажите о продукте — обсудим возможные этапы регистрации и необходимые документы.",
-      ctaBtn: "Получить консультацию",
-    },
+        ctaTitle: "Готовы обсудить регистрацию?",
+        ctaSub:
+          "Расскажите о продукте — подскажем, какую информацию подготовить для первого обращения.",
+        ctaBtn: "Получить консультацию",
 
-    registration: {
-      eyebrow: "Основное направление",
-      title: "Государственная регистрация БАД в Казахстане",
-      intro:
-        "Помогаем производителям и импортёрам разобраться в требованиях к биологически активным добавкам и сопровождаем процесс подготовки к государственной регистрации.",
-      primary: "Обсудить регистрацию",
-      secondary: "Посмотреть этапы",
-
-      whatTitle: "Что такое свидетельство о государственной регистрации?",
-      whatText:
-        "Свидетельство о государственной регистрации (СГР) — документ, подтверждающий прохождение государственной регистрации продукции, для которой такая процедура предусмотрена требованиями ЕАЭС. Необходимость оформления СГР определяется с учётом назначения, состава и категории конкретного продукта.",
-
-      whoTitle: "Кому может потребоваться регистрация?",
-      whoText:
-        "Процедура может быть актуальна для производителей, импортёров, владельцев брендов и компаний, планирующих поставлять биологически активные добавки на рынок Казахстана. Применимые требования необходимо определять отдельно для каждого продукта.",
-
-      supportTitle: "Чем помогает Alset Certification",
-      support: [
-        {
-          t: "Первичная оценка продукта",
-          d: "Изучаем предоставленную информацию о БАД, его составе, назначении и документации.",
-        },
-        {
-          t: "Подготовка документов",
-          d: "Помогаем определить необходимый пакет документов и подготовить материалы для дальнейших этапов.",
-        },
-        {
-          t: "Организация испытаний",
-          d: "Содействуем в организации лабораторных испытаний, если они требуются для конкретной процедуры.",
-        },
-        {
-          t: "Сопровождение процесса",
-          d: "Консультируем по дальнейшим действиям и сопровождаем процесс на согласованных этапах.",
-        },
-      ],
-
-      documentsTitle: "Какие документы могут понадобиться?",
-      documentsIntro:
-        "Состав пакета зависит от продукта, производителя и применимых требований. После первичного изучения информации мы поможем определить перечень документов для вашего случая.",
-      documents: [
-        "Информация о производителе и заявителе",
-        "Сведения о составе и назначении продукта",
-        "Документы и спецификации на продукцию",
-        "Материалы по маркировке и упаковке",
-        "Результаты исследований и испытаний, если они предусмотрены процедурой",
-      ],
-
-      noteTitle: "Важно учитывать",
-      noteText:
-        "Перечень документов, необходимость испытаний и порядок действий зависят от характеристик конкретного продукта и действующих требований. Поэтому до начала работ важно провести предварительную оценку БАД.",
-
-      ctaTitle: "Хотите узнать, что потребуется для вашего продукта?",
-      ctaSub:
-        "Отправьте нам информацию о БАД — поможем сориентироваться в дальнейших шагах.",
-      ctaBtn: "Получить консультацию",
-    },
-
-    about: {
-      eyebrow: "О компании",
-      title: "Специализируемся на сопровождении регистрации БАД в Казахстане",
-      intro:
-        "Alset Certification помогает производителям и импортёрам биологически активных добавок разобраться в требованиях к продукции и пройти необходимые этапы государственной регистрации. Мы сопровождаем клиентов в подготовке документации, организации лабораторных испытаний и решении сопутствующих задач по подтверждению соответствия продукции.",
-      quote: {
-        text: "Наша задача — сделать процесс подготовки и регистрации продукции понятным для клиента на каждом этапе.",
-        name: "Алия Толеубекова",
-        role: "Директор Alset Certification",
+        steps: [
+          {
+            n: "1",
+            t: "Первичная консультация",
+            d: "Вы рассказываете о продукте и планах по его выводу на рынок. Мы изучаем исходную информацию и обсуждаем возможные требования.",
+          },
+          {
+            n: "2",
+            t: "Предварительный анализ",
+            d: "Рассматриваем состав, назначение, сведения о производителе и имеющуюся документацию, чтобы определить дальнейшие действия.",
+          },
+          {
+            n: "3",
+            t: "Подготовка документов",
+            d: "Формируем перечень необходимых материалов и помогаем подготовить документацию для соответствующих этапов.",
+          },
+          {
+            n: "4",
+            t: "Испытания и необходимые процедуры",
+            d: "При необходимости содействуем в организации лабораторных испытаний и прохождении предусмотренных процедур.",
+          },
+          {
+            n: "5",
+            t: "Сопровождение регистрации",
+            d: "Сопровождаем согласованные этапы процесса до получения результата по процедуре государственной регистрации.",
+          },
+        ],
       },
 
-      stats: [
-        { n: "30+", l: "компаний" },
-        { n: "100+", l: "консультаций" },
-        { n: "10", l: "партнёрских лабораторий" },
-      ],
+      advantages: {
+        eyebrow: "Почему Alset Certification",
+        title: "Регистрация БАД с профессиональным",
+        titleHighlight: "сопровождением",
+        subtitle:
+          "Помогаем разобраться в требованиях, подготовить необходимые документы и пройти процедуру государственной регистрации с поддержкой на каждом этапе.",
+        ctaBtn: "Получить консультацию",
+        note: "Сопровождение с учётом особенностей вашей продукции",
 
-      valuesTitle: "Наш подход к работе",
-      values: [
-        {
-          t: "Профильная экспертиза",
-          d: "Сосредоточены на вопросах регистрации БАД и требованиях, применимых к этой категории продукции.",
-        },
-        {
-          t: "Комплексное сопровождение",
-          d: "Помогаем с документацией, лабораторными испытаниями и другими согласованными этапами работы.",
-        },
-        {
-          t: "Понятный процесс",
-          d: "Объясняем последовательность действий, необходимые материалы и особенности процедуры до начала работ.",
-        },
-      ],
+        advantages: [
+          {
+            n: "01",
+            icon: "tabler:clipboard-check",
+            title: "Комплексное сопровождение",
+            description:
+              "От первичной консультации и анализа продукта до получения свидетельства о государственной регистрации.",
+          },
+          {
+            n: "02",
+            icon: "tabler:file-check",
+            title: "Работа с документацией",
+            description:
+              "Помогаем подготовить и проверить документы, необходимые для прохождения процедуры регистрации.",
+          },
+          {
+            n: "03",
+            icon: "tabler:flask",
+            title: "Организация испытаний",
+            description:
+              "Содействуем в организации необходимых лабораторных исследований с учётом особенностей продукции.",
+          },
+          {
+            n: "04",
+            icon: "tabler:messages",
+            title: "Поддержка на каждом этапе",
+            description:
+              "Консультируем по возникающим вопросам и помогаем ориентироваться в процессе регистрации.",
+          },
+        ],
+      },
 
-      ctaTitle: "Давайте обсудим ваш продукт",
-      ctaSub:
-        "Расскажите о БАД — поможем определить, с чего начать подготовку к регистрации.",
-      ctaBtn: "Связаться с нами",
+      cta: {
+        title: "Планируете вывести БАД на рынок Казахстана?",
+        subtitle:
+          "Расскажите о продукте — обсудим возможные этапы регистрации и необходимые документы.",
+        btn: "Получить консультацию",
+      },
     },
 
     services: {
-      eyebrow: "Услуги Alset Certification",
-      title: "Сопровождение регистрации БАД и дополнительные услуги",
-      subtitle:
-        "Основное направление нашей работы — сопровождение государственной регистрации биологически активных добавок. Также помогаем с документацией, лабораторными испытаниями и отдельными процедурами подтверждения соответствия продукции.",
+      hero: {
+        eyebrow: "Наши услуги",
+        title: "Профессиональное сопровождение регистрации БАД",
+        subtitle:
+          "Комплексные решения для производителей и импортёров биологически активных добавок. Сопровождаем на всех этапах — от анализа продукции до оформления необходимых документов.",
+        ctaBtn: "Получить консультацию",
+      },
 
-      services: [
-        {
-          t: "Государственная регистрация БАД",
-          d: "Сопровождение процедуры получения свидетельства о государственной регистрации для продукции, подлежащей такой процедуре.",
-        },
-        {
-          t: "Консультации по регистрации",
-          d: "Разбираем особенности продукта, применимые требования и возможную последовательность действий.",
-        },
-        {
-          t: "Подготовка и проверка документации",
-          d: "Помогаем собрать, оформить и проверить документы и сведения о продукции.",
-        },
-        {
-          t: "Лабораторные испытания",
-          d: "Организуем проведение необходимых исследований с привлечением лабораторий-партнёров.",
-        },
-        {
-          t: "Анализ состава и маркировки",
-          d: "Помогаем проверить сведения о составе, назначении и маркировке продукта.",
-        },
-        {
-          t: "Декларации соответствия",
-          d: "Сопровождаем оформление деклараций соответствия для продукции, в отношении которой применяется данная форма подтверждения.",
-        },
-        {
-          t: "Сертификаты соответствия",
-          d: "Помогаем с оформлением сертификатов соответствия в случаях, когда сертификация предусмотрена требованиями к продукции.",
-        },
-      ],
+      featured: {
+        eyebrow: "Основное направление",
+        title: "Государственная регистрация БАД в Казахстане",
+        subtitle:
+          "Комплексное сопровождение производителей и импортёров на этапах получения свидетельства о государственной регистрации биологически активных добавок.",
 
-      typesTitle: "Дополнительные направления",
-      typesSub:
-        "Помимо основного направления по регистрации БАД, компания оказывает услуги в области подтверждения соответствия продукции.",
-      types: [
-        {
-          t: "Декларация соответствия",
-          d: "Форма подтверждения соответствия, применяемая к продукции в соответствии с установленными требованиями.",
-        },
-        {
-          t: "Сертификат соответствия",
-          d: "Документ, подтверждающий соответствие продукции применимым требованиям в предусмотренных случаях.",
-        },
-        {
-          t: "Лабораторные испытания",
-          d: "Исследования продукции в лабораториях для получения необходимых результатов и протоколов испытаний.",
-        },
-      ],
+        btn: "Подробнее об услуге",
+        includesTitle: "Что входит в сопровождение",
 
-      goodsTitle: "С какими продуктами мы работаем",
-      goodsSub:
-        "В первую очередь мы ориентированы на биологически активные добавки. Возможность оказания дополнительных услуг определяется категорией и характеристиками продукции.",
-      goods: [
-        "Биологически активные добавки",
-        "Специализированная пищевая продукция",
-        "Иная продукция, для которой применимы услуги по декларированию или сертификации",
-      ],
+        items: [
+          {
+            icon: "tabler:clipboard-search",
+            title: "Анализ продукции",
+            description:
+              "Изучение состава, назначения и имеющейся документации.",
+          },
+          {
+            icon: "tabler:files",
+            title: "Подготовка документов",
+            description: "Формирование и проверка необходимых материалов.",
+          },
+          {
+            icon: "tabler:flask",
+            title: "Лабораторные испытания",
+            description: "Содействие в организации необходимых исследований.",
+          },
+          {
+            icon: "tabler:shield-check",
+            title: "Сопровождение регистрации",
+            description: "Поддержка на этапах получения СГР.",
+          },
+        ],
+      },
 
-      ctaTitle: "Не знаете, какая процедура нужна вашему продукту?",
-      ctaSub:
-        "Опишите продукт — поможем предварительно определить возможные требования и дальнейшие шаги.",
-      ctaBtn: "Получить консультацию",
-    },
+      catalog: {
+        eyebrow: "Дополнительные направления",
+        title: "Комплекс решений для вашего бизнеса",
+        subtitle:
+          "Помогаем на отдельных этапах регистрации и оформления документов о соответствии продукции с учётом её особенностей.",
 
-    how: {
-      eyebrow: "Как мы работаем",
-      title: "Путь к регистрации БАД — шаг за шагом",
-      subtitle:
-        "Выстраиваем работу последовательно: изучаем продукт, определяем необходимые действия, помогаем подготовить документы и сопровождаем согласованные этапы процедуры.",
+        btn: "Подробнее",
 
-      steps: [
-        {
-          n: "1",
-          t: "Первичная консультация",
-          d: "Вы рассказываете о продукте и планах по его выводу на рынок. Мы изучаем исходную информацию и обсуждаем возможные требования.",
-        },
-        {
-          n: "2",
-          t: "Предварительный анализ",
-          d: "Рассматриваем состав, назначение, сведения о производителе и имеющуюся документацию, чтобы определить дальнейшие действия.",
-        },
-        {
-          n: "3",
-          t: "Подготовка документов",
-          d: "Формируем перечень необходимых материалов и помогаем подготовить документацию для соответствующих этапов.",
-        },
-        {
-          n: "4",
-          t: "Испытания и необходимые процедуры",
-          d: "При необходимости содействуем в организации лабораторных испытаний и прохождении предусмотренных процедур.",
-        },
-        {
-          n: "5",
-          t: "Сопровождение регистрации",
-          d: "Сопровождаем согласованные этапы процесса до получения результата по процедуре государственной регистрации.",
-        },
-      ],
+        items: [
+          {
+            slug: "consult",
+            icon: "tabler:clipboard-search",
+            title: "Консультации и анализ продукции",
+            description:
+              "Изучаем состав, назначение и исходную информацию о продукте, помогаем определить возможные требования и дальнейшие действия.",
+          },
+          {
+            slug: "documents",
+            icon: "tabler:files",
+            title: "Подготовка документации",
+            description:
+              "Помогаем сформировать, подготовить и проверить пакет документов для прохождения необходимых процедур.",
+          },
+          {
+            slug: "lab",
+            icon: "tabler:flask",
+            title: "Лабораторные испытания",
+            description:
+              "Содействуем в организации необходимых лабораторных исследований с привлечением партнёрских лабораторий.",
+          },
+          {
+            slug: "declaration",
+            icon: "tabler:file-check",
+            title: "Декларирование соответствия",
+            description:
+              "Сопровождаем оформление деклараций соответствия для продукции, к которой применяются соответствующие требования.",
+          },
+          {
+            slug: "cert",
+            icon: "tabler:certificate",
+            title: "Сертификация продукции",
+            description:
+              "Оказываем консультационную поддержку и сопровождаем оформление сертификатов соответствия.",
+          },
+          {
+            slug: "label",
+            icon: "tabler:tag",
+            title: "Анализ и проверка маркировки",
+            description:
+              "Изучаем информацию на упаковке продукции и помогаем подготовить маркировку с учётом применимых требований.",
+          },
+        ],
+      },
 
-      ctaTitle: "Готовы обсудить регистрацию?",
-      ctaSub:
-        "Расскажите о продукте — подскажем, какую информацию подготовить для первого обращения.",
-      ctaBtn: "Получить консультацию",
-    },
+      clients: {
+        eyebrow: "Для кого мы работаем",
 
-    faq: {
-      eyebrow: "FAQ",
-      title: "Частые вопросы о регистрации БАД",
-      subtitle:
-        "Собрали ответы на вопросы, которые могут возникнуть перед началом регистрации биологически активных добавок.",
+        title: "Помогаем бизнесу выйти на рынок",
+        titleHighlight: "Казахстана",
 
-      items: [
-        {
-          q: "Что такое СГР?",
-          a: "Свидетельство о государственной регистрации — документ, подтверждающий государственную регистрацию продукции, для которой такая процедура предусмотрена требованиями ЕАЭС.",
-        },
-        {
-          q: "Нужна ли государственная регистрация каждому БАД?",
-          a: "Необходимость регистрации определяется с учётом категории, назначения и характеристик конкретного продукта. Для предварительной оценки важно изучить состав и информацию о продукции.",
-        },
-        {
-          q: "Какие документы нужны для регистрации БАД?",
-          a: "Перечень зависит от продукта, производителя и применимых требований. После изучения исходной информации можно определить, какие материалы потребуются в конкретном случае.",
-        },
-        {
-          q: "Сколько времени занимает регистрация?",
-          a: "Срок зависит от характеристик продукта, полноты документации, необходимости испытаний и прохождения предусмотренных процедур. Точные сроки можно обсуждать после предварительной оценки.",
-        },
-        {
-          q: "Можно ли проверить состав и маркировку до подачи документов?",
-          a: "Да. Alset Certification оказывает услуги по анализу состава и маркировки, чтобы заранее выявить вопросы, которые стоит проработать до следующих этапов.",
-        },
-        {
-          q: "Помогаете ли вы с лабораторными испытаниями?",
-          a: "Да. Компания помогает организовать лабораторные испытания с привлечением партнёрских лабораторий, когда такие исследования необходимы.",
-        },
-        {
-          q: "Работаете ли вы с декларациями и сертификатами?",
-          a: "Да. Помимо основного направления по регистрации БАД, Alset Certification оказывает услуги по оформлению деклараций и сертификатов соответствия для продукции, к которой применяются соответствующие требования.",
-        },
-      ],
+        subtitle:
+          "Работаем с компаниями на разных этапах развития — от запуска первого продукта до расширения существующего ассортимента.",
 
-      ctaTitle: "Не нашли ответ на свой вопрос?",
-      ctaSub: "Опишите вашу ситуацию — мы поможем разобраться, с чего начать.",
-      ctaBtn: "Задать вопрос",
+        btn: "Обсудить ваш проект",
+
+        items: [
+          {
+            icon: "tabler:building-factory-2",
+            title: "Производители БАД",
+            description:
+              "Сопровождение регистрации новых продуктов и расширения существующего ассортимента.",
+          },
+          {
+            icon: "tabler:truck",
+            title: "Импортёры и дистрибьюторы",
+            description:
+              "Поддержка при выводе зарубежной продукции на рынок Казахстана и оформлении необходимых документов.",
+          },
+          {
+            icon: "tabler:package",
+            title: "Владельцы брендов",
+            description:
+              "Помощь при запуске и регистрации продукции под собственной торговой маркой.",
+          },
+          {
+            icon: "tabler:briefcase",
+            title: "Предприниматели",
+            description:
+              "Консультации и сопровождение на начальных этапах запуска продукта.",
+          },
+        ],
+      },
+      faq: {
+        eyebrow: "Вопросы и ответы",
+        title: "Ответы на",
+        titleHighlight: "частые вопросы",
+        subtitle:
+          "Собрали ответы на основные вопросы о регистрации БАД, подготовке документации и наших услугах.",
+
+        items: [
+          {
+            id: "start",
+            question: "С чего начать регистрацию БАД?",
+            answer:
+              "Начните с консультации. Предоставьте информацию о продукции, её составе, назначении и производителе. Мы изучим исходные данные и поможем определить дальнейшие действия.",
+          },
+          {
+            id: "documents",
+            question: "Какие документы необходимо подготовить?",
+            answer:
+              "Перечень необходимых документов зависит от особенностей продукции, её состава и имеющейся документации. Мы поможем определить перечень материалов и подготовить их для соответствующих этапов.",
+          },
+          {
+            id: "individual-service",
+            question: "Можно ли обратиться за отдельной услугой?",
+            answer:
+              "Да, вы можете обратиться за консультацией, анализом продукции, подготовкой документации или сопровождением отдельных этапов регистрации.",
+          },
+          {
+            id: "duration",
+            question: "От чего зависит срок регистрации БАД?",
+            answer:
+              "Продолжительность процедуры зависит от особенностей продукции, готовности документации, необходимых лабораторных испытаний и прохождения предусмотренных процедур.",
+          },
+          {
+            id: "cost",
+            question: "Как узнать стоимость сопровождения?",
+            answer:
+              "Стоимость определяется индивидуально с учётом особенностей продукции, объёма необходимых работ и выбранных услуг. Для предварительной оценки свяжитесь с нами.",
+          },
+        ],
+      },
+      cta: {
+        title: "Не знаете, с чего начать регистрацию БАД?",
+
+        subtitle:
+          "Расскажите нам о вашей продукции. Поможем определить необходимые действия и подобрать подходящие услуги.",
+
+        btn: "Получить консультацию",
+      },
     },
 
     contacts: {
@@ -391,15 +402,12 @@ export const CONTENT: Record<Locale, any> = {
   en: {
     nav: {
       home: "Home",
-      registration: "Supplement Registration",
       services: "Services",
       about: "About",
-      how: "How It Works",
-      faq: "FAQ",
+      cases: "Cases",
+      articles: "Materials",
       contacts: "Contacts",
     },
-
-    cta: { whatsapp: "WhatsApp" },
 
     footer: {
       description:
@@ -411,336 +419,348 @@ export const CONTENT: Record<Locale, any> = {
     },
 
     home: {
-      eyebrow: "Dietary supplement registration in Kazakhstan",
-      titleBefore: "We assist with the registration of dietary supplements in",
-      titleHighlight: "Kazakhstan",
-      titleAfter: "",
-      subtitle:
-        "We provide support for the registration of dietary supplements, assisting with documentation and the necessary testing.",
-      primary: "Get a consultation",
-      secondary: "Registration process",
+      hero: {
+        eyebrow: "Dietary supplement registration in Kazakhstan",
+        titleBefore:
+          "We assist with the registration of dietary supplements in",
+        titleHighlight: "Kazakhstan",
+        titleAfter: "",
+        subtitle:
+          "We provide support for the registration of dietary supplements, assisting with documentation and the necessary testing.",
+        primary: "Get a consultation",
+        secondary: "Registration process",
 
-      pillars: [
-        {
-          icon: "tabler:clipboard-search",
-          title: "We review",
-          desc: "We examine product information, ingredients and available documentation.",
-        },
-        {
-          icon: "tabler:file-check",
-          title: "We prepare",
-          desc: "We help compile and review the required set of documents.",
-        },
-        {
-          icon: "tabler:headset",
-          title: "We support",
-          desc: "We coordinate the registration process and its agreed stages.",
-        },
-      ],
+        pillars: [
+          {
+            icon: "tabler:clipboard-search",
+            title: "We review",
+            desc: "We examine product information, ingredients and available documentation.",
+          },
+          {
+            icon: "tabler:file-check",
+            title: "We prepare",
+            desc: "We help compile and review the required set of documents.",
+          },
+          {
+            icon: "tabler:headset",
+            title: "We support",
+            desc: "We coordinate the registration process and its agreed stages.",
+          },
+        ],
 
-      ctaBar: {
-        label: "What dietary supplement are you planning to register?",
-        placeholder: "e.g. vitamin complex, probiotic…",
-        button: "Discuss your product",
+        stats: [
+          { n: "30+", l: "companies supported" },
+          { n: "100+", l: "consultations provided" },
+          { n: "10", l: "partner laboratories" },
+        ],
       },
 
-      stats: [
-        { n: "30+", l: "companies supported" },
-        { n: "100+", l: "consultations provided" },
-        { n: "10", l: "partner laboratories" },
-      ],
-
-      servicesButton: "All services",
-
-      servicesSection: {
+      services: {
         eyebrow: "How we can help",
         title: "Dietary supplement registration and related services",
         subtitle:
           "We help manufacturers and importers navigate the procedures required to bring products to the Kazakhstan market — from dietary supplement registration to product conformity documentation.",
+
+        services: [
+          {
+            icon: "tabler:shield-check",
+            title: "State Registration of Dietary Supplements",
+            d: "We support the State Registration Certificate process for dietary supplements subject to state registration.",
+          },
+          {
+            icon: "tabler:clipboard-search",
+            title: "Consultations and Product Review",
+            d: "We review product ingredients, intended use and available information to help identify applicable requirements and next steps.",
+          },
+          {
+            icon: "tabler:file-text",
+            title: "Document Preparation",
+            d: "We help identify the required documents, compile the necessary materials and review them for the relevant stages.",
+          },
+          {
+            icon: "tabler:flask",
+            title: "Laboratory Testing",
+            d: "We arrange the required laboratory studies with the involvement of partner laboratories.",
+          },
+          {
+            icon: "tabler:file-check",
+            title: "Declarations and Certificates of Conformity",
+            d: "We support the preparation of declarations and certificates of conformity for products subject to the relevant requirements.",
+          },
+        ],
       },
 
-      services: [
-        {
-          icon: "tabler:shield-check",
-          title: "State Registration of Dietary Supplements",
-          d: "We support the State Registration Certificate process for dietary supplements subject to state registration.",
-        },
-        {
-          icon: "tabler:clipboard-search",
-          title: "Consultations and Product Review",
-          d: "We review product ingredients, intended use and available information to help identify applicable requirements and next steps.",
-        },
-        {
-          icon: "tabler:file-text",
-          title: "Document Preparation",
-          d: "We help identify the required documents, compile the necessary materials and review them for the relevant stages.",
-        },
-        {
-          icon: "tabler:flask",
-          title: "Laboratory Testing",
-          d: "We arrange the required laboratory studies with the involvement of partner laboratories.",
-        },
-        {
-          icon: "tabler:file-check",
-          title: "Declarations and Certificates of Conformity",
-          d: "We support the preparation of declarations and certificates of conformity for products subject to the relevant requirements.",
-        },
-      ],
+      process: {
+        eyebrow: "How we work",
+        title: "The path to dietary supplement registration, step by step",
+        subtitle:
+          "We structure the process clearly: review the product, identify the necessary actions, help prepare documents and support the agreed stages.",
 
-      ctaTitle: "Planning to bring a dietary supplement to Kazakhstan?",
-      ctaSub:
-        "Tell us about your product — we will discuss the possible registration stages and required documents.",
-      ctaBtn: "Get a consultation",
-    },
+        ctaTitle: "Ready to discuss registration?",
+        ctaSub:
+          "Tell us about your product — we will advise you on what information to prepare for your initial enquiry.",
+        ctaBtn: "Get a consultation",
 
-    registration: {
-      eyebrow: "Our core focus",
-      title: "State Registration of Dietary Supplements in Kazakhstan",
-      intro:
-        "We help manufacturers and importers understand the requirements for dietary supplements and support the preparation process for state registration.",
-      primary: "Discuss registration",
-      secondary: "View the process",
-
-      whatTitle: "What is a State Registration Certificate?",
-      whatText:
-        "A State Registration Certificate (SRC) is a document confirming the state registration of products for which this procedure is required under EAEU rules. Whether an SRC is required depends on the product's intended use, ingredients and category.",
-
-      whoTitle: "Who may need registration?",
-      whoText:
-        "The procedure may be relevant to manufacturers, importers, brand owners and businesses planning to supply dietary supplements to the Kazakhstan market. Applicable requirements should be determined separately for each product.",
-
-      supportTitle: "How Alset Certification can help",
-      support: [
-        {
-          t: "Initial product review",
-          d: "We review the available information about the supplement, its ingredients, intended use and documentation.",
-        },
-        {
-          t: "Document preparation",
-          d: "We help identify the required documents and prepare materials for the relevant stages.",
-        },
-        {
-          t: "Testing arrangements",
-          d: "We assist in arranging laboratory testing when it is required for the specific procedure.",
-        },
-        {
-          t: "Process support",
-          d: "We advise on the next steps and support the agreed stages of the process.",
-        },
-      ],
-
-      documentsTitle: "What documents may be required?",
-      documentsIntro:
-        "The document package depends on the product, manufacturer and applicable requirements. After an initial review, we can help identify the documents relevant to your case.",
-      documents: [
-        "Information about the manufacturer and applicant",
-        "Product ingredients and intended-use information",
-        "Product specifications and supporting documents",
-        "Labelling and packaging materials",
-        "Test and research results, where required by the procedure",
-      ],
-
-      noteTitle: "Please note",
-      noteText:
-        "The required documents, testing and procedure depend on the characteristics of the product and current requirements. An initial product review is therefore important before starting the process.",
-
-      ctaTitle: "Would you like to know what your product needs?",
-      ctaSub:
-        "Send us the available information about your supplement — we will help you understand the next steps.",
-      ctaBtn: "Get a consultation",
-    },
-
-    about: {
-      eyebrow: "About us",
-      title:
-        "Focused on supporting dietary supplement registration in Kazakhstan",
-      intro:
-        "Alset Certification helps manufacturers and importers of dietary supplements understand product requirements and complete the necessary stages of state registration. We support clients with document preparation, laboratory testing arrangements and related product conformity matters.",
-      quote: {
-        text: "Our goal is to make the preparation and registration process clear to clients at every stage.",
-        name: "Aliya Toleubekova",
-        role: "Director, Alset Certification",
+        steps: [
+          {
+            n: "1",
+            t: "Initial consultation",
+            d: "You tell us about your product and plans for entering the market. We review the initial information and discuss possible requirements.",
+          },
+          {
+            n: "2",
+            t: "Preliminary review",
+            d: "We review the ingredients, intended use, manufacturer information and available documents to identify the next steps.",
+          },
+          {
+            n: "3",
+            t: "Document preparation",
+            d: "We identify the required materials and help prepare documentation for the relevant stages.",
+          },
+          {
+            n: "4",
+            t: "Testing and required procedures",
+            d: "Where necessary, we assist in arranging laboratory testing and completing the applicable procedures.",
+          },
+          {
+            n: "5",
+            t: "Registration support",
+            d: "We support the agreed stages of the process through to the outcome of the state registration procedure.",
+          },
+        ],
       },
 
-      stats: [
-        { n: "30+", l: "companies" },
-        { n: "100+", l: "consultations" },
-        { n: "10", l: "partner laboratories" },
-      ],
+      advantages: {
+        eyebrow: "Why Alset Certification",
+        title: "Dietary supplement registration with professional",
+        titleHighlight: "support",
+        subtitle:
+          "We help you understand the requirements, prepare the necessary documents and complete the state registration procedure with support at every stage.",
+        ctaBtn: "Get a consultation",
+        note: "Support tailored to the specifics of your product",
 
-      valuesTitle: "Our approach",
-      values: [
-        {
-          t: "Relevant expertise",
-          d: "We focus on dietary supplement registration and the requirements applicable to this product category.",
-        },
-        {
-          t: "Comprehensive support",
-          d: "We help with documentation, laboratory testing arrangements and other agreed stages of the process.",
-        },
-        {
-          t: "A clear process",
-          d: "We explain the steps, required materials and relevant aspects of the procedure before work begins.",
-        },
-      ],
+        advantages: [
+          {
+            n: "01",
+            icon: "tabler:clipboard-check",
+            title: "Comprehensive support",
+            description:
+              "From the initial consultation and product review to obtaining the State Registration Certificate.",
+          },
+          {
+            n: "02",
+            icon: "tabler:file-check",
+            title: "Documentation support",
+            description:
+              "We help prepare and review the documents required for the registration procedure.",
+          },
+          {
+            n: "03",
+            icon: "tabler:flask",
+            title: "Arranging laboratory testing",
+            description:
+              "We assist in arranging the necessary laboratory studies based on the specifics of your product.",
+          },
+          {
+            n: "04",
+            icon: "tabler:messages",
+            title: "Support at every stage",
+            description:
+              "We answer questions as they arise and help you navigate the registration process.",
+          },
+        ],
+      },
 
-      ctaTitle: "Let's discuss your product",
-      ctaSub:
-        "Tell us about your supplement — we will help you understand how to start preparing for registration.",
-      ctaBtn: "Contact us",
+      cta: {
+        title: "Planning to bring a dietary supplement to Kazakhstan?",
+        subtitle:
+          "Tell us about your product — we will discuss the possible registration stages and required documents.",
+        btn: "Get a consultation",
+      },
     },
 
     services: {
-      eyebrow: "Alset Certification services",
-      title: "Dietary supplement registration support and related services",
-      subtitle:
-        "Our core focus is supporting the state registration of dietary supplements. We also assist with documentation, laboratory testing and relevant product conformity procedures.",
+      hero: {
+        eyebrow: "Our services",
+        title: "Professional dietary supplement registration support",
+        subtitle:
+          "Comprehensive solutions for dietary supplement manufacturers and importers. We provide support at every stage, from product review to preparing the necessary documents.",
+        ctaBtn: "Get a consultation",
+      },
 
-      services: [
-        {
-          t: "State Registration of Dietary Supplements",
-          d: "Support with obtaining a State Registration Certificate for products subject to this procedure.",
-        },
-        {
-          t: "Registration Consultations",
-          d: "We review product details, applicable requirements and possible next steps.",
-        },
-        {
-          t: "Document Preparation and Review",
-          d: "We help compile, prepare and review product documents and information.",
-        },
-        {
-          t: "Laboratory Testing",
-          d: "We arrange required studies with the involvement of partner laboratories.",
-        },
-        {
-          t: "Ingredients and Labelling Review",
-          d: "We help review product ingredients, intended use and labelling information.",
-        },
-        {
-          t: "Declarations of Conformity",
-          d: "Support with declarations of conformity for products subject to this form of conformity assessment.",
-        },
-        {
-          t: "Certificates of Conformity",
-          d: "Assistance with conformity certificates where certification is required for the product.",
-        },
-      ],
+      featured: {
+        eyebrow: "Our core service",
+        title: "State registration of dietary supplements in Kazakhstan",
+        subtitle:
+          "Comprehensive support for manufacturers and importers throughout the process of obtaining a State Registration Certificate for dietary supplements.",
 
-      typesTitle: "Additional areas of support",
-      typesSub:
-        "Alongside our core dietary supplement registration focus, we provide services related to product conformity assessment.",
-      types: [
-        {
-          t: "Declaration of Conformity",
-          d: "A form of conformity assessment applied to products in accordance with the relevant requirements.",
-        },
-        {
-          t: "Certificate of Conformity",
-          d: "A document confirming that a product meets applicable requirements where this form of assessment is required.",
-        },
-        {
-          t: "Laboratory Testing",
-          d: "Product studies carried out by laboratories to obtain the required test results and reports.",
-        },
-      ],
+        btn: "Learn more",
+        includesTitle: "What our support includes",
 
-      goodsTitle: "Products we work with",
-      goodsSub:
-        "Our primary focus is dietary supplements. The availability of additional services depends on the product category and its characteristics.",
-      goods: [
-        "Dietary supplements",
-        "Specialized food products",
-        "Other products eligible for declaration or certification services",
-      ],
+        items: [
+          {
+            icon: "tabler:clipboard-search",
+            title: "Product review",
+            description:
+              "Review of ingredients, intended use and available documentation.",
+          },
+          {
+            icon: "tabler:files",
+            title: "Document preparation",
+            description: "Preparation and review of the required materials.",
+          },
+          {
+            icon: "tabler:flask",
+            title: "Laboratory testing",
+            description:
+              "Assistance in arranging the necessary laboratory studies.",
+          },
+          {
+            icon: "tabler:shield-check",
+            title: "Registration support",
+            description: "Support throughout the registration process.",
+          },
+        ],
+      },
 
-      ctaTitle: "Not sure which procedure applies to your product?",
-      ctaSub:
-        "Describe your product — we will help you identify possible requirements and next steps.",
-      ctaBtn: "Get a consultation",
-    },
+      catalog: {
+        eyebrow: "Additional services",
+        title: "Comprehensive solutions for your business",
+        subtitle:
+          "We provide support at individual stages of registration and product conformity documentation, taking into account the specific characteristics of your product.",
 
-    how: {
-      eyebrow: "How we work",
-      title: "The path to dietary supplement registration, step by step",
-      subtitle:
-        "We structure the process clearly: review the product, identify the necessary actions, help prepare documents and support the agreed stages.",
+        btn: "Learn more",
 
-      steps: [
-        {
-          n: "1",
-          t: "Initial consultation",
-          d: "You tell us about your product and plans for entering the market. We review the initial information and discuss possible requirements.",
-        },
-        {
-          n: "2",
-          t: "Preliminary review",
-          d: "We review the ingredients, intended use, manufacturer information and available documents to identify the next steps.",
-        },
-        {
-          n: "3",
-          t: "Document preparation",
-          d: "We identify the required materials and help prepare documentation for the relevant stages.",
-        },
-        {
-          n: "4",
-          t: "Testing and required procedures",
-          d: "Where necessary, we assist in arranging laboratory testing and completing the applicable procedures.",
-        },
-        {
-          n: "5",
-          t: "Registration support",
-          d: "We support the agreed stages of the process through to the outcome of the state registration procedure.",
-        },
-      ],
+        items: [
+          {
+            slug: "consult",
+            icon: "tabler:clipboard-search",
+            title: "Consultations and product review",
+            description:
+              "We review ingredients, intended use and available product information to help identify applicable requirements and next steps.",
+          },
+          {
+            slug: "documents",
+            icon: "tabler:files",
+            title: "Document preparation",
+            description:
+              "We help compile, prepare and review the documentation required for the relevant procedures.",
+          },
+          {
+            slug: "lab",
+            icon: "tabler:flask",
+            title: "Laboratory testing",
+            description:
+              "We assist in arranging the necessary laboratory studies with the involvement of partner laboratories.",
+          },
+          {
+            slug: "declaration",
+            icon: "tabler:file-check",
+            title: "Declaration of conformity",
+            description:
+              "We support the preparation of declarations of conformity for products subject to the applicable requirements.",
+          },
+          {
+            slug: "cert",
+            icon: "tabler:certificate",
+            title: "Product certification",
+            description:
+              "We provide consultations and support throughout the process of obtaining certificates of conformity.",
+          },
+          {
+            slug: "label",
+            icon: "tabler:tag",
+            title: "Labelling review",
+            description:
+              "We review product packaging information and assist in preparing labels in accordance with applicable requirements.",
+          },
+        ],
+      },
 
-      ctaTitle: "Ready to discuss registration?",
-      ctaSub:
-        "Tell us about your product — we will explain what information to prepare for the first consultation.",
-      ctaBtn: "Get a consultation",
-    },
+      clients: {
+        eyebrow: "Who we work with",
 
-    faq: {
-      eyebrow: "FAQ",
-      title: "Frequently asked questions about dietary supplement registration",
-      subtitle:
-        "Answers to questions that may arise before starting the state registration process for dietary supplements.",
+        title: "Helping businesses enter the market of",
+        titleHighlight: "Kazakhstan",
 
-      items: [
-        {
-          q: "What is an SRC?",
-          a: "A State Registration Certificate is a document confirming the state registration of products for which this procedure is required under EAEU rules.",
-        },
-        {
-          q: "Does every dietary supplement require state registration?",
-          a: "The need for registration depends on the category, intended use and characteristics of the specific product. Its ingredients and product information should be reviewed first.",
-        },
-        {
-          q: "What documents are needed to register a dietary supplement?",
-          a: "The list depends on the product, manufacturer and applicable requirements. The relevant documents can be identified after reviewing the initial information.",
-        },
-        {
-          q: "How long does registration take?",
-          a: "The timeline depends on the product, completeness of the documentation, required testing and applicable procedures. A more specific estimate can be discussed after an initial review.",
-        },
-        {
-          q: "Can you review ingredients and labelling before submission?",
-          a: "Yes. Alset Certification provides ingredient and labelling review services to help identify issues that may need attention before the next stages.",
-        },
-        {
-          q: "Can you help arrange laboratory testing?",
-          a: "Yes. We help arrange laboratory testing with partner laboratories when such studies are required.",
-        },
-        {
-          q: "Do you work with declarations and certificates?",
-          a: "Yes. In addition to our core focus on dietary supplement registration, Alset Certification provides declaration and conformity certificate services for products subject to the relevant requirements.",
-        },
-      ],
+        subtitle:
+          "We work with businesses at different stages of development, from launching their first product to expanding their existing product range.",
 
-      ctaTitle: "Didn't find the answer you need?",
-      ctaSub:
-        "Tell us about your situation — we will help you understand where to start.",
-      ctaBtn: "Ask a question",
+        btn: "Discuss your project",
+
+        items: [
+          {
+            icon: "tabler:building-factory-2",
+            title: "Dietary supplement manufacturers",
+            description:
+              "Support with the registration of new products and the expansion of existing product ranges.",
+          },
+          {
+            icon: "tabler:truck",
+            title: "Importers and distributors",
+            description:
+              "Support with bringing international products to the Kazakhstan market and preparing the required documentation.",
+          },
+          {
+            icon: "tabler:package",
+            title: "Brand owners",
+            description:
+              "Assistance with launching and registering products under your own brand.",
+          },
+          {
+            icon: "tabler:briefcase",
+            title: "Entrepreneurs",
+            description:
+              "Consultations and support during the early stages of product launch.",
+          },
+        ],
+      },
+      faq: {
+        eyebrow: "Questions and answers",
+        title: "Answers to",
+        titleHighlight: "frequently asked questions",
+        subtitle:
+          "Find answers to common questions about dietary supplement registration, document preparation and our services.",
+
+        items: [
+          {
+            id: "start",
+            question: "How do I start registering a dietary supplement?",
+            answer:
+              "Start with a consultation. Provide information about your product, its ingredients, intended use and manufacturer. We will review the available information and help identify the next steps.",
+          },
+          {
+            id: "documents",
+            question: "What documents do I need to prepare?",
+            answer:
+              "The required documentation depends on the product's characteristics, ingredients and available documents. We help identify and prepare the materials required for the relevant stages.",
+          },
+          {
+            id: "individual-service",
+            question: "Can I request an individual service?",
+            answer:
+              "Yes, you can request a consultation, product review, document preparation or support during individual stages of the registration process.",
+          },
+          {
+            id: "duration",
+            question: "What affects the registration timeline?",
+            answer:
+              "The duration depends on the product's characteristics, documentation readiness, required laboratory testing and completion of the applicable procedures.",
+          },
+          {
+            id: "cost",
+            question: "How can I find out the cost of your services?",
+            answer:
+              "The cost is determined individually based on the product's characteristics, the scope of work and the selected services. Contact us for a preliminary estimate.",
+          },
+        ],
+      },
+      cta: {
+        title: "Not sure where to start with dietary supplement registration?",
+        subtitle:
+          "Tell us about your product. We will help identify the necessary steps and select the services that suit your needs.",
+        btn: "Get a consultation",
+      },
     },
 
     contacts: {
