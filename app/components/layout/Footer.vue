@@ -18,10 +18,10 @@ const links = computed(() => [
   >
     <!-- Main footer -->
     <div
-      class="grid grid-cols-1 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-[1fr_0.5fr_0.5fr] content-gap"
+      class="grid grid-cols-1 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-[1fr_0.5fr_0.5fr] section-gap"
     >
       <!-- Brand -->
-      <div>
+      <div class="flex flex-col gap-3 sm:gap-4">
         <NuxtLink
           :to="localePath('/')"
           class="inline-flex rounded-md"
@@ -34,18 +34,18 @@ const links = computed(() => [
           />
         </NuxtLink>
 
-        <p class="mt-5 max-w-sm text-sm leading-relaxed text-text-light-muted">
+        <p class="max-w-sm text-sm leading-relaxed text-text-light-muted">
           {{ content.footer.description }}
         </p>
       </div>
 
       <!-- Navigation -->
-      <div>
-        <h3 class="mb-5 text-sm font-semibold text-white">
+      <div class="flex flex-col gap-3 sm:gap-4">
+        <h4 class="text-white">
           {{ content.footer.navigation }}
-        </h3>
+        </h4>
 
-        <nav aria-label="Footer" class="flex flex-col items-start gap-3">
+        <nav aria-label="Footer" class="flex flex-col items-start gap-1 sm:gap-2">
           <NuxtLink
             v-for="link in links"
             :key="link.to"
@@ -57,18 +57,18 @@ const links = computed(() => [
       </div>
 
       <!-- Contact CTA -->
-      <div>
+      <div class="flex flex-col gap-3 sm:gap-4">
         <h3 class="max-w-xs text-lg font-semibold leading-snug text-white">
           {{ content.footer.contactTitle }}
         </h3>
 
-        <p class="mt-6 max-w-xs text-sm leading-relaxed text-text-light-muted">
-          {{ content.home.ctaSub }}
+        <p class="max-w-xs text-sm leading-relaxed text-text-light-muted">
+          {{ content.home.cta.subtitle }}
         </p>
 
         <NuxtLink
           :to="localePath('/contacts')"
-          class="button btn-secondary mt-6"
+          class="button btn-secondary"
         >
           {{ content.footer.contactButton }}
 
@@ -82,7 +82,7 @@ const links = computed(() => [
 
     <!-- Bottom footer -->
     <div
-      class="flex flex-col items-start justify-between gap-4 pt-7 sm:flex-row sm:items-center"
+      class="flex flex-col items-start justify-between gap-3 sm:gap-4 pt-7 sm:flex-row sm:items-center"
     >
       <p class="m-0 text-[13px] text-text-light-muted">
         {{ content.footer.rights }}

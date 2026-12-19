@@ -1,6 +1,4 @@
 <script setup lang="ts">
-
-
 const content = useContent();
 const localePath = useLocalePath();
 
@@ -8,15 +6,15 @@ const featured = computed(() => content.value.services.featured);
 </script>
 
 <template>
-  <section>
+  <section id="featured" class="scroll-mt-28">
     <div
-      class="relative isolate overflow-hidden rounded-3xl bg-secondary p-6 sm:p-8 lg:p-12 grid items-center lg:grid-cols-[1.1fr_1fr] section-gap"
+      class="relative isolate overflow-hidden rounded-outer bg-secondary p-6 sm:p-8 lg:p-12 grid items-center lg:grid-cols-2 section-gap"
     >
       <!-- Left content -->
       <div class="relative flex flex-col items-start content-gap">
         <div class="flex flex-col items-start gap-3 sm:gap-4">
           <!-- Eyebrow -->
-         <SharedEyebrow :text="featured.eyebrow" variant="light" />
+          <SharedEyebrow :text="featured.eyebrow" variant="light" />
 
           <h2 class="text-white">
             {{ featured.title }}
@@ -30,17 +28,20 @@ const featured = computed(() => content.value.services.featured);
         <!-- CTA -->
         <NuxtLink
           :to="localePath('/services/sgr')"
-          class="button bg-white text-navy hover:bg-white/90"
+          class="button btn-secondary group"
         >
           {{ featured.btn }}
 
-          <Icon name="tabler:arrow-up-right" class="text-lg" />
+          <Icon
+            name="tabler:arrow-up-right"
+            class="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+          />
         </NuxtLink>
       </div>
 
       <!-- Right content -->
       <div
-        class="relative flex flex-col gap-4 sm:gap-6 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 lg:p-8"
+        class="relative flex flex-col gap-3 sm:gap-4 rounded-inner border border-white/10 bg-white/5 p-5 sm:p-6 lg:p-8"
       >
         <h3 class="text-white">
           {{ featured.includesTitle }}

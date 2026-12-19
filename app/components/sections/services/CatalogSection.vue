@@ -6,7 +6,7 @@ const catalog = computed(() => content.value.services.catalog);
 </script>
 
 <template>
-  <section class="flex flex-col section-gap">
+  <section id="catalog" class="flex flex-col section-gap scroll-mt-28">
     <!-- Section heading -->
     <div class="flex flex-col items-start gap-3 sm:gap-4">
       <SharedEyebrow :text="catalog.eyebrow" />
@@ -26,12 +26,12 @@ const catalog = computed(() => content.value.services.catalog);
         v-for="(item, index) in catalog.items"
         :key="item.slug"
         :to="localePath(`/services/${item.slug}`)"
-        class="card group flex flex-col gap-4 sm:gap-6 transition-colors duration-300 hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-primary"
+        class="card group flex flex-col gap-3 sm:gap-4 transition-colors duration-300 border-transparent border-2 hover:border-primary"
       >
         <!-- Card header -->
         <div class="flex items-center justify-between gap-4">
           <div
-            class="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-bg-light text-primary shadow-md transition-colors duration-300 group-hover:bg-primary group-hover:text-white"
+            class="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-bg-light text-primary shadow-s transition-colors duration-300 group-hover:bg-primary group-hover:text-white"
           >
             <Icon :name="item.icon" class="size-6 sm:size-7" />
           </div>

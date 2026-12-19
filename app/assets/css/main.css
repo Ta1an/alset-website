@@ -31,7 +31,7 @@
   --page-padding: clamp(1rem, 5vw, 5rem);
 
   --page-gutter: max(var(--page-padding), calc((100% - 1560px) / 2));
-  --card-padding: min(3rem, 6%);
+  --card-padding: min(2rem, 6%);
 }
 
 /* =========================================

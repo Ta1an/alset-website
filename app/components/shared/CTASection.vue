@@ -56,7 +56,7 @@ const localePath = useLocalePath();
 
         <Icon
           name="tabler:arrow-up-right"
-          class="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          class="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
         />
       </NuxtLink>
     </div>

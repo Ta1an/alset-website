@@ -7,14 +7,13 @@ const clients = computed(() => content.value.services.clients);
 
 <template>
   <section
-    class="grid grid-cols-1 items-start lg:grid-cols-[0.85fr_1.15fr] section-gap"
+    class="bg-surface shadow-m grid grid-cols-1 items-start lg:grid-cols-[0.8fr_1.2fr] section-gap"
   >
     <!-- Left content -->
     <div class="flex flex-col items-start content-gap">
       <!-- Heading group -->
       <div class="flex flex-col items-start gap-3 sm:gap-4">
         <SharedEyebrow :text="clients.eyebrow" />
-
         <h2>
           {{ clients.title }}
 
@@ -29,10 +28,13 @@ const clients = computed(() => content.value.services.clients);
       </div>
 
       <!-- CTA button -->
-      <NuxtLink :to="localePath('/contacts')" class="button btn-primary">
+      <NuxtLink :to="localePath('/contacts')" class="button btn-primary group">
         {{ clients.btn }}
 
-        <Icon name="tabler:arrow-right" class="text-lg" />
+        <Icon
+          name="tabler:arrow-right"
+          class="transition-transform duration-300 group-hover:translate-x-1"
+        />
       </NuxtLink>
     </div>
 
@@ -41,7 +43,7 @@ const clients = computed(() => content.value.services.clients);
       <div
         v-for="(item, index) in clients.items"
         :key="item.icon"
-        class="grid grid-cols-[auto_auto_minmax(0,1fr)] items-start gap-3 sm:gap-4 lg:gap-6 py-5 sm:py-6 lg:py-8"
+        class="grid grid-cols-[auto_auto_minmax(0,1fr)] items-start gap-3 sm:gap-4 py-5 sm:py-6 lg:py-8"
       >
         <!-- Number -->
         <span
@@ -52,7 +54,7 @@ const clients = computed(() => content.value.services.clients);
 
         <!-- Icon -->
         <div
-          class="flex size-11 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-bg-light text-primary"
+          class="flex size-11 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-bg-light text-primary shadow-s"
         >
           <Icon :name="item.icon" class="size-6 sm:size-7" />
         </div>

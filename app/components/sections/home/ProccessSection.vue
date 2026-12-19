@@ -20,7 +20,9 @@ const home = computed(() => content.value.home.process);
     </div>
 
     <!-- Timeline -->
-    <div class="relative grid grid-cols-1 card-gap sm:grid-cols-2 lg:grid-cols-5">
+    <div
+      class="relative grid grid-cols-1 card-gap sm:grid-cols-2 lg:grid-cols-5"
+    >
       <!-- Connecting line -->
       <div
         class="pointer-events-none absolute left-[10%] right-[10%] top-7 hidden h-px bg-linear-to-r from-primary to-secondary lg:block"
@@ -39,10 +41,9 @@ const home = computed(() => content.value.home.process);
 
         <!-- Card -->
         <div class="card grid grid-rows-[auto_auto_1fr] h-full gap-3 sm:gap-4">
-          <span class="text-sm font-semibold tracking-widest text-text-muted">
-            {{ home.stepLabel }} {{ step.n }}
-          </span>
-
+          <div class="size-11 bg-bg-light shadow-s text-primary rounded-xl flex justify-center items-center">
+            <Icon :name="step.i" class="size-6" />
+          </div>
           <h4 class="text-base font-semibold leading-snug text-secondary">
             {{ step.t }}
           </h4>

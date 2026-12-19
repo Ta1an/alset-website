@@ -26,7 +26,7 @@ const home = computed(() => content.value.home.advantages);
         {{ home.ctaBtn }}
         <Icon
           name="tabler:arrow-up-right"
-          class="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          class="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
         />
       </NuxtLink>
 

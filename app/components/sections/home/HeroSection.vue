@@ -44,9 +44,12 @@ const images = [
 
       <!-- CTA buttons -->
       <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-        <NuxtLink :to="localePath('/contacts')" class="button btn-primary">
+        <NuxtLink :to="localePath('/contacts')" class="button btn-primary group">
           {{ home.primary }}
-          <Icon name="tabler:arrow-right" class="text-lg" />
+          <Icon
+            name="tabler:arrow-right"
+            class="transition-transform duration-300 group-hover:translate-x-1"
+          />
         </NuxtLink>
 
         <NuxtLink :to="localePath('/services')" class="button btn-outline">
@@ -54,8 +57,10 @@ const images = [
         </NuxtLink>
       </div>
 
-       <!-- Statistics -->
-      <div class="grid grid-cols-3 card-gap border-t border-border pt-4 sm:pt-6">
+      <!-- Statistics -->
+      <div
+        class="grid grid-cols-3 card-gap border-t border-border pt-4 sm:pt-6"
+      >
         <div
           v-for="(stat, index) in home.stats"
           :key="index"

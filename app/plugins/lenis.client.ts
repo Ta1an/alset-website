@@ -1,4 +1,3 @@
-
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -11,6 +10,7 @@ export default defineNuxtPlugin(() => {
     touchMultiplier: 1,
     syncTouch: false,
     anchors: true,
+    stopInertiaOnNavigate: true,
   });
 
   if (import.meta.dev) {
