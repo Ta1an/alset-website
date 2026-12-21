@@ -19,6 +19,7 @@ useSeoMeta({
     <SectionsAboutHeroSection />
     <SectionsAboutApproachSection />
     <SectionsAboutExpertiseSection />
+    <SectionsAboutGeographySection />
     <SharedCTASection v-bind="cta" />
   </main>
 </template>

@@ -26,11 +26,11 @@ const formError = ref(false);
 
 // Shared field styles
 const fieldClass = `
-  w-full min-w-0 rounded-xl
+  w-full min-w-0 min-h-12 rounded-xl
   border border-border bg-bg-light
-  px-4 py-3 text-navy
+  px-4 py-3 text-base text-navy
   placeholder:text-text-muted
-  transition-colors duration-300
+  transition-colors duration-200
   focus:border-primary focus:outline-none
   focus:ring-2 focus:ring-primary/15
 `;
@@ -105,9 +105,7 @@ function submitForm() {
     (item) => item.slug === form.service,
   );
 
-  const message = [
-    labels.messageHeading,
-    "",
+  const details = [
     `${labels.name}: ${form.name.trim()}`,
 
     form.phone.trim() ? `${labels.phone}: ${form.phone.trim()}` : "",
@@ -118,6 +116,8 @@ function submitForm() {
   ]
     .filter(Boolean)
     .join("\n");
+
+  const message = [labels.messageHeading, details].join("\n\n");
 
   const url =
     `https://wa.me/${whatsappNumber.value}` +
@@ -159,12 +159,12 @@ function submitForm() {
         >
           <!-- Icon -->
           <div
-            class="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-bg-light text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white"
+            class="flex size-11 sm:size-12 shrink-0 items-center justify-center rounded-xl bg-primary/8 text-primary transition-colors duration-300 group-hover:bg-primary/15"
           >
             <Icon
               :name="channel.icon"
               aria-hidden="true"
-              class="size-6 sm:size-7"
+              class="size-5 sm:size-6"
             />
           </div>
 
@@ -174,7 +174,7 @@ function submitForm() {
               {{ channel.title }}
             </span>
 
-            <span class="font-semibold break-all">
+            <span class="font-medium text-secondary wrap-anywhere">
               {{ channel.value }}
             </span>
 

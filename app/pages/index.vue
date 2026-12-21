@@ -12,6 +12,7 @@ useHead(() => ({ title: `Alset Certification — ${content.value.nav.home}` }));
   <SectionsHomeHeroSection />
   <SectionsHomeServicesSection />
   <SectionsHomeProccessSection />
+  <SectionsHomeEaeuSection />
   <SectionsHomeAdvantagesSection />
   <SharedCTASection v-bind="home" />
 </template>

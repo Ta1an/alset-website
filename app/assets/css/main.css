@@ -6,7 +6,7 @@
   --bg-dark: oklch(94% 0 256);
   --bg: oklch(97% 0 256);
   --bg-light: oklch(100% 0 271);
-  --surface: oklch(95% 0 253);
+  --surface: oklch(93% 0.01 253);
 
   /* Typography */
   --text: oklch(31% 0.06 258);
@@ -17,20 +17,16 @@
   --primary: oklch(44% 0.1 257);
 
   /* Borders */
-  --border: oklch(87% 0.02 253);
+  --border: oklch(80% 0.05 258);
 
   /* Gradients */
   --gradient: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 50%);
 
-  /* Shadows */
-  --s-s: 0 4px 16px rgb(34 49 71 / 0.12);
-  --s-m: 0 8px 28px rgb(34 49 71 / 0.18);
-  --s-l: 0 16px 40px rgb(34 49 71 / 0.24);
-
   /* Layout */
-  --page-padding: clamp(1rem, 5vw, 5rem);
+  --gutter: clamp(1rem, 5vw, 5rem);
+  --y-padding: clamp(3rem, 5vw, 5rem);
 
-  --page-gutter: max(var(--page-padding), calc((100% - 1560px) / 2));
+  --x--padding: max(var(--gutter), calc((100% - 1560px) / 2));
   --card-padding: min(2rem, 6%);
 }
 
@@ -54,11 +50,6 @@
   --color-border: var(--border);
 
   --color-gradient: var(--gradient);
-
-  /* Shadows */
-  --shadow-s: var(--s-s);
-  --shadow-m: var(--s-m);
-  --shadow-l: var(--s-l);
 
   /* Fonts */
   --font-heading: "Onest", sans-serif;
@@ -104,8 +95,8 @@
   section,
   header,
   footer {
-    padding-block: clamp(2rem, 4vw, 5rem);
-    padding-inline: var(--page-gutter);
+    padding-block: var(--y-padding);
+    padding-inline: var(--x--padding);
   }
   h1,
   h2,
@@ -119,54 +110,59 @@
   }
 
   button,
-  nav {
+  nav,
+  a {
     font-family: var(--font-heading);
   }
 
   h1 {
     font-weight: 600;
-    font-size: clamp(2.75rem, 4vw, 5rem);
+    font-size: clamp(2.5rem, 4vw, 5rem);
     line-height: 1.1;
   }
 
   h2 {
     font-weight: 600;
-    font-size: clamp(2.1rem, 3vw, 4rem);
+    font-size: clamp(2.25rem, 3vw, 3.25rem);
     line-height: 1.15;
   }
 
   h3 {
     font-weight: 600;
-    font-size: clamp(1.25rem, 2vw, 2rem);
+    font-size: clamp(1.25rem, 1.5vw, 2rem);
     line-height: 1.3;
   }
 
   h4 {
     font-weight: 500;
-    font-size: clamp(1.125rem, 1.4vw, 1.4rem);
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
     line-height: 1.4;
   }
 
   p {
     color: var(--text-muted);
-    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
     line-height: 1.8;
   }
 }
 
 /* Расстояние между заголовком секции и контентом */
 @utility section-gap {
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: clamp(2rem, 3vw, 5rem);
 }
 
 /* Расстояние между карточками в сетке */
 @utility card-gap {
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: clamp(0.75rem, 1vw, 1.5rem);
 }
 
 /* Расстояние между элементами внутри блока */
 @utility content-gap {
-  gap: clamp(1rem, 2.5vw, 2.5rem);
+  gap: clamp(1.5rem, 1.5vw, 2rem);
+}
+
+@utility top-section {
+  @apply pt-28 sm:pt-32 lg:pt-40;
 }
 
 /* =========================================
@@ -175,12 +171,9 @@
 
 @layer components {
   /* Section spacing */
-  .top-section {
-    @apply pt-28 sm:pt-32 lg:pt-40;
-  }
 
   .card {
-    @apply bg-bg rounded-outer p-(--card-padding) shadow-s;
+    @apply bg-bg rounded-outer p-(--card-padding) shadow-md shadow-black/20;
   }
 
   .button {
@@ -189,7 +182,7 @@
   }
 
   .btn-primary {
-    @apply bg-primary text-white shadow-s transition-all duration-300 hover:bg-secondary;
+    @apply bg-primary text-white shadow-md shadow-black/20 hover:shadow-lg transition-all duration-300 hover:bg-secondary;
   }
 
   .btn-outline {
@@ -197,7 +190,7 @@
   }
 
   .btn-secondary {
-    @apply bg-bg-light text-primary shadow-s transition-all duration-300 hover:bg-bg-dark;
+    @apply bg-bg-light text-primary shadow-md shadow-black/20 transition-all duration-300 hover:bg-bg-dark;
   }
 }
 

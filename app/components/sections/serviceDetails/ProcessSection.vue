@@ -4,9 +4,10 @@ type ProcessStep = {
   icon: string;
   title: string;
   description: string;
+  featured?: boolean;
 };
 
-defineProps<{
+const props = defineProps<{
   eyebrow: string;
   title: string;
   titleHighlight?: string;
@@ -14,10 +15,14 @@ defineProps<{
   steps: ProcessStep[];
   note?: string;
 }>();
+
+const horizontalTimeline = computed(
+  () => props.steps.length >= 2 && props.steps.length <= 5,
+);
 </script>
 
 <template>
-  <section class="flex flex-col section-gap">
+  <section id="process" class="flex flex-col section-gap scroll-mt-28">
     <!-- Section heading -->
     <div class="flex max-w-4xl flex-col items-start gap-3 sm:gap-4">
       <SharedEyebrow :text="eyebrow" />
@@ -35,56 +40,108 @@ defineProps<{
       </p>
     </div>
 
-    <div
-      class="relative grid grid-cols-1 card-gap sm:grid-cols-2 lg:grid-cols-5"
+    <!-- Timeline -->
+    <ol
+      class="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2"
+      :class="{
+        'xl:grid-cols-[repeat(var(--step-count),minmax(0,1fr))] xl:gap-0':
+          horizontalTimeline,
+        'xl:grid-cols-3': !horizontalTimeline && steps.length > 5,
+      }"
+      :style="{
+        '--step-count': steps.length,
+      }"
     >
-      <!-- Connecting line -->
-      <div
-        class="pointer-events-none absolute left-[10%] right-[10%] top-7 hidden h-px bg-linear-to-r from-primary to-secondary lg:block"
-      />
-      <article
+      <li
         v-for="(step, index) in steps"
         :key="step.id"
-        class="relative flex items-start gap-3 sm:gap-4 lg:flex-col lg:items-stretch"
+        class="relative flex min-w-0 items-start gap-3 sm:gap-4"
+        :class="[
+          horizontalTimeline ? 'xl:flex-col xl:items-stretch xl:px-2' : '',
+          {
+            'md:col-span-2 xl:col-span-1':
+              steps.length % 2 !== 0 &&
+              index === steps.length - 1 &&
+              horizontalTimeline,
+
+            'md:col-span-2': steps.length === 1,
+          },
+        ]"
       >
+        <!-- Connecting line -->
+        <div
+          v-if="horizontalTimeline && index < steps.length - 1"
+          aria-hidden="true"
+          class="pointer-events-none absolute left-1/2 top-6 hidden h-px w-full bg-border xl:block"
+        />
+
         <!-- Step number -->
         <div
-          class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border bg-white text-base font-semibold text-primary shadow-s lg:mx-auto"
+          class="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border text-sm font-medium tabular-nums"
+          :class="[
+            step.featured
+              ? 'border-secondary bg-secondary text-white'
+              : 'border-border bg-bg text-primary',
+
+            {
+              'xl:mx-auto': horizontalTimeline,
+            },
+          ]"
         >
-          {{ index + 1 }}
+          {{ String(index + 1).padStart(2, "0") }}
         </div>
 
-        <!-- Card -->
-        <div class="card grid grid-rows-[auto_auto_1fr] h-full gap-3 sm:gap-4">
+        <!-- Step card -->
+        <article
+          class="relative flex min-w-0 flex-1 flex-col gap-3 sm:gap-4"
+          :class="
+            step.featured ? 'rounded-outer bg-secondary p-5 shadow-m' : 'card'
+          "
+        >
+          <!-- Icon -->
           <div
-            class="size-11 bg-bg-light shadow-s text-primary rounded-xl flex justify-center items-center"
+            class="flex size-11 shrink-0 items-center justify-center rounded-xl"
+            :class="
+              step.featured
+                ? 'bg-white/10 text-white'
+                : 'bg-primary/8 text-primary'
+            "
           >
-            <Icon :name="step.icon" class="size-6" />
+            <Icon :name="step.icon" class="size-6" aria-hidden="true" />
           </div>
 
-          <h4 class="text-base font-semibold leading-snug text-secondary">
-            {{ step.title }}
-          </h4>
+          <!-- Content -->
+          <div class="flex flex-col gap-2">
+            <h3
+              class="text-base font-semibold leading-snug"
+              :class="step.featured ? 'text-white' : 'text-navy'"
+            >
+              {{ step.title }}
+            </h3>
 
-          <p class="text-sm leading-relaxed text-text-muted">
-            {{ step.description }}
-          </p>
-        </div>
-      </article>
-    </div>
+            <p
+              class="text-sm leading-relaxed"
+              :class="step.featured ? 'text-white/75' : 'text-text-muted'"
+            >
+              {{ step.description }}
+            </p>
+          </div>
+        </article>
+      </li>
+    </ol>
 
     <!-- Process note -->
     <div
       v-if="note"
-      class="flex items-start gap-3 sm:gap-4 border-t border-border pt-5 sm:pt-6"
+      class="flex items-start gap-3 border-t border-border pt-5 sm:gap-4 sm:pt-6"
     >
       <Icon
         name="tabler:info-circle"
         aria-hidden="true"
-        class="size-6 shrink-0 text-primary"
+        class="mt-0.5 size-5 shrink-0 text-primary"
       />
 
-      <p class="max-w-4xl text-sm text-text-muted">
+      <p class="max-w-4xl text-sm leading-relaxed text-text-muted">
         {{ note }}
       </p>
     </div>

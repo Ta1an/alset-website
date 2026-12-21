@@ -27,24 +27,45 @@ const images = [
   <section class="top-section overflow-hidden grid lg:grid-cols-2 section-gap">
     <!-- Left content -->
     <div class="flex flex-col content-gap">
-      <div class="flex flex-col gap-3 sm:gap-4">
+      <div class="flex flex-col gap-4 sm:gap-5">
         <SharedEyebrow :text="home.eyebrow" />
-        <h1>
-          {{ home.titleBefore }}
-          <span class="text-primary">
-            {{ home.titleHighlight }}
-          </span>
-          {{ home.titleAfter }}
-        </h1>
+      <h1>
+        {{ home.titleBefore }}
+        <span class="text-primary">
+          {{ home.titleHighlight }}
+        </span>
+        {{ home.titleAfter }}
+      </h1>
 
-        <p class="max-w-xl">
-          {{ home.subtitle }}
-        </p>
+      <p class="max-w-xl">
+        {{ home.subtitle }}
+      </p>
+      </div>
+
+      <!-- EAEU coverage -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+          <Icon
+            v-for="country in home.coverage.countries"
+            :key="country.code"
+            :name="`flag:${country.code}-4x3`"
+            :aria-label="country.name"
+            :title="country.name"
+            class="h-5 w-7 rounded-xs shadow-sm shadow-black/20"
+          />
+        </div>
+
+        <span class="text-sm font-medium text-secondary">
+          {{ home.coverage.title }}
+        </span>
       </div>
 
       <!-- CTA buttons -->
       <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-        <NuxtLink :to="localePath('/contacts')" class="button btn-primary group">
+        <NuxtLink
+          :to="localePath('/contacts')"
+          class="button btn-primary group"
+        >
           {{ home.primary }}
           <Icon
             name="tabler:arrow-right"
@@ -52,22 +73,22 @@ const images = [
           />
         </NuxtLink>
 
-        <NuxtLink :to="localePath('/services')" class="button btn-outline">
+        <a href="#process" class="button btn-outline">
           {{ home.secondary }}
-        </NuxtLink>
+        </a>
       </div>
 
       <!-- Statistics -->
       <div
-        class="grid grid-cols-3 card-gap border-t border-border pt-4 sm:pt-6"
+        class="grid grid-cols-3 card-gap border-t border-border pt-4"
       >
         <div
           v-for="(stat, index) in home.stats"
           :key="index"
-          class="flex flex-col gap-1"
+          class="flex flex-col"
         >
           <span
-            class="text-[clamp(1.5rem,2vw,2.25rem)] font-heading font-semibold text-secondary"
+            class="text-[clamp(1.5rem,2vw,2rem)] font-heading font-semibold text-secondary"
           >
             {{ stat.n }}
           </span>
@@ -83,7 +104,7 @@ const images = [
     <div class="md:grid grid-cols-2 card-gap hidden">
       <!-- Main image: spans two columns -->
       <div
-        class="relative col-span-2 overflow-hidden rounded-3xl shadow-m group"
+        class="relative col-span-2 overflow-hidden rounded-3xl shadow-md shadow-black/20 group"
       >
         <img
           :src="images[0]?.src"
@@ -97,7 +118,7 @@ const images = [
       <div
         v-for="img in images.slice(1)"
         :key="img.src"
-        class="relative overflow-hidden rounded-outer shadow-m"
+        class="relative overflow-hidden rounded-outer shadow-md shadow-black/20"
       >
         <img
           :src="img.src"
@@ -109,33 +130,5 @@ const images = [
     </div>
 
     <!-- Pillars -->
-    <div
-      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border-y border-border lg:col-span-2"
-    >
-      <div
-        v-for="(p, index) in home.pillars"
-        :key="p.title"
-        class="flex items-center gap-3 sm:gap-4 p-4 lg:p-5"
-        :class="{
-          'sm:border-r border-border/70': index !== 2,
-        }"
-      >
-        <div
-          class="shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shadow-md"
-        >
-          <Icon :name="p.icon" class="text-primary text-3xl" />
-        </div>
-
-        <div class="flex flex-col gap-1">
-          <h4>
-            {{ p.title }}
-          </h4>
-
-          <p class="text-sm">
-            {{ p.desc }}
-          </p>
-        </div>
-      </div>
-    </div>
   </section>
 </template>

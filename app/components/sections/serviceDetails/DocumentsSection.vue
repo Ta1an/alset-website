@@ -29,15 +29,21 @@ const localePath = useLocalePath();
 </script>
 
 <template>
-  <section class="flex flex-col section-gap">
+  <section
+    id="documents"
+    class="flex flex-col section-gap scroll-mt-28"
+  >
     <!-- Section heading -->
-    <div class="flex max-w-4xl flex-col items-start gap-3 sm:gap-4">
+    <div class="flex max-w-4xl flex-col items-start gap-4 sm:gap-5">
       <SharedEyebrow :text="eyebrow" />
 
       <h2>
         {{ title }}
 
-        <span v-if="titleHighlight" class="text-primary">
+        <span
+          v-if="titleHighlight"
+          class="text-primary"
+        >
           {{ titleHighlight }}
         </span>
       </h2>
@@ -56,28 +62,43 @@ const localePath = useLocalePath();
       }"
     >
       <!-- Documents list -->
-      <div class="flex flex-col divide-y divide-border border-y border-border">
-        <div
+      <div
+        class="flex flex-col divide-y divide-border border-y border-border"
+      >
+        <article
           v-for="(group, index) in groups"
           :key="group.id"
-          class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 sm:gap-6 py-6 sm:py-8 lg:py-10"
+          class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-5 sm:gap-5 sm:py-7"
         >
-          <!-- Number and icon -->
+          <!-- Group icon -->
           <div
-            class="flex size-11 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-bg-light text-primary shadow-s"
+            class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/8 text-primary sm:size-12 shadow-sm shadow-black/20"
           >
-            <Icon :name="group.icon" class="size-6 sm:size-7" />
+            <Icon
+              :name="group.icon"
+              class="size-5 sm:size-6"
+              aria-hidden="true"
+            />
           </div>
 
           <!-- Group content -->
           <div class="flex flex-col gap-3 sm:gap-4">
-            <h3>
-              {{ String(index + 1).padStart(2, "0") }}.
+            <!-- Group heading -->
+            <div class="flex items-baseline gap-3">
+              <span
+                aria-hidden="true"
+                class="shrink-0 text-base font-medium tracking-widest text-text-muted"
+              >
+                {{ String(index + 1).padStart(2, "0") }}
+              </span>
 
-              {{ group.title }}
-            </h3>
+              <h3>
+                {{ group.title }}
+              </h3>
+            </div>
 
-            <ul class="flex flex-col gap-3">
+            <!-- Documents checklist -->
+            <ul class="flex flex-col gap-2.5 sm:gap-3">
               <li
                 v-for="(item, itemIndex) in group.items"
                 :key="itemIndex"
@@ -86,36 +107,42 @@ const localePath = useLocalePath();
                 <Icon
                   name="tabler:check"
                   aria-hidden="true"
-                  class="mt-1 size-5 shrink-0 text-primary"
+                  class="mt-0.5 size-4 shrink-0 text-primary"
                 />
 
-                <p class="leading-relaxed">
+                <span
+                  class="text-sm leading-relaxed text-text-muted sm:text-base"
+                >
                   {{ item }}
-                </p>
+                </span>
               </li>
             </ul>
           </div>
-        </div>
+        </article>
       </div>
 
       <!-- Assistance card -->
       <aside
         v-if="assistance"
-        class="card flex flex-col content-gap lg:sticky lg:top-28"
+        class="card flex flex-col gap-5 sm:gap-6 lg:sticky lg:top-28"
       >
-        <!-- Assistance header -->
+        <!-- Assistance heading -->
         <div class="flex flex-col items-start gap-3 sm:gap-4">
           <div
-            class="flex size-14 sm:size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-s"
+            class="flex size-12 items-center justify-center rounded-xl bg-primary/8 text-primary sm:size-14"
           >
-            <Icon :name="assistance.icon" class="size-7 sm:size-8" />
+            <Icon
+              :name="assistance.icon"
+              class="size-6 sm:size-7"
+              aria-hidden="true"
+            />
           </div>
 
           <h3>
             {{ assistance.title }}
           </h3>
 
-          <p>
+          <p class="text-base">
             {{ assistance.description }}
           </p>
         </div>
@@ -128,10 +155,10 @@ const localePath = useLocalePath();
           <Icon
             name="tabler:info-circle"
             aria-hidden="true"
-            class="size-5 shrink-0 text-primary"
+            class="mt-0.5 size-5 shrink-0 text-primary"
           />
 
-          <p class="text-sm leading-relaxed text-text-muted">
+          <p class="text-xs leading-relaxed text-text-muted sm:text-sm">
             {{ assistance.note }}
           </p>
         </div>
@@ -145,7 +172,8 @@ const localePath = useLocalePath();
 
           <Icon
             name="tabler:arrow-up-right"
-            class="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+            class="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            aria-hidden="true"
           />
         </NuxtLink>
       </aside>

@@ -1,17 +1,14 @@
 <script setup lang="ts">
 const content = useContent();
-const localePath = useLocalePath();
 
 const hero = computed(() => content.value.contacts.hero);
 </script>
 
 <template>
   <section class="top-section flex flex-col content-gap">
-    <SharedBreadcrumbs :items="[{ label: content.nav.contacts }]" />
-
     <!-- Main composition -->
     <div
-      class="grid grid-cols-1 items-end lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] section-gap"
+      class="grid grid-cols-1 items-end section-gap lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]"
     >
       <!-- Heading -->
       <div class="flex min-w-0 flex-col items-start gap-3 sm:gap-4">
@@ -28,18 +25,18 @@ const hero = computed(() => content.value.contacts.hero);
 
       <!-- Description -->
       <div class="flex min-w-0 flex-col items-start gap-4 sm:gap-5">
-        <p class="max-w-xl">
+        <p class="max-w-xl leading-relaxed">
           {{ hero.subtitle }}
         </p>
 
         <!-- Remote work -->
         <div
-          class="inline-flex items-center gap-2 sm:gap-3 text-sm font-medium text-primary"
+          class="inline-flex items-center gap-2.5 text-sm font-medium text-text-muted"
         >
           <Icon
             :name="hero.availability.icon"
             aria-hidden="true"
-            class="size-5 sm:size-6 shrink-0"
+            class="size-5 shrink-0 text-primary"
           />
 
           <span>

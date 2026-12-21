@@ -16,7 +16,7 @@ const links = computed(() => [
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-50 bg-bg shadow-s flex items-center justify-between py-5"
+    class="fixed inset-x-0 top-0 z-50 bg-bg shadow-lg shadow-black/20 flex items-center justify-between py-5"
   >
     <NuxtLink
       :to="localePath('/')"
@@ -26,7 +26,7 @@ const links = computed(() => [
       <img src="/logos/logo.png" alt="Alset Certification" class="h-12 block" />
     </NuxtLink>
 
-    <nav aria-label="Primary" class="flex gap-8">
+    <nav aria-label="Primary" class="lg:flex hidden gap-8">
       <NuxtLink
         v-for="link in links"
         :key="link.to"
