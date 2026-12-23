@@ -44,7 +44,7 @@ const toggleItem = (id: string) => {
 
 <template>
   <section
-    class="grid grid-cols-1 items-start lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] section-gap"
+    class="grid grid-cols-1 items-start lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-section"
   >
     <!-- Left content -->
     <div class="flex flex-col items-start gap-3 sm:gap-4">
@@ -64,7 +64,7 @@ const toggleItem = (id: string) => {
     </div>
 
     <!-- FAQ list -->
-    <div class="flex flex-col card-gap">
+    <div class="flex flex-col gap-card">
       <button
         v-for="(item, index) in items"
         :key="item.id"
@@ -98,7 +98,7 @@ const toggleItem = (id: string) => {
           <!-- Animated toggle icon -->
           <span
             aria-hidden="true"
-            class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:size-9 shadow-sm shadow-black/20 transition duration-300"
+            class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:size-9 shadow-sm transition duration-300"
             :class="isOpen(item.id) ? 'rotate-180' : ''"
           >
             <Icon name="tabler:chevron-down" class="size-5" />

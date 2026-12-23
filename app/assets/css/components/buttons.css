@@ -1,0 +1,29 @@
+@layer components {
+  .button {
+    @apply inline-flex items-center gap-2 justify-center rounded-lg px-7 py-4 font-medium leading-none;
+    font-family: var(--font-heading);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white shadow-md shadow-black/20 hover:shadow-lg transition-all duration-300 hover:bg-secondary;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border border-primary hover:bg-primary hover:text-white transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-light text-primary shadow-md shadow-black/20 transition-all duration-300 hover:bg-dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button-primary,
+  .button-outline {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,37 +1,37 @@
 <script setup lang="ts">
 const content = useContent();
 
-const home = computed(() => content.value.home.process);
+const process = computed(() => content.value.home.process);
 </script>
 
 <template>
-  <section id="process" class="flex flex-col section-gap scroll-mt-24">
+  <section id="process" class="flex flex-col gap-section scroll-mt-24">
     <!-- Section heading -->
     <div class="flex flex-col items-start gap-4 sm:gap-5">
-      <SharedEyebrow :text="home.eyebrow" />
+      <SharedEyebrow :text="process.eyebrow" />
 
       <h2>
-        {{ home.title }}
+        {{ process.title }}
       </h2>
 
       <p class="max-w-2xl">
-        {{ home.subtitle }}
+        {{ process.subtitle }}
       </p>
     </div>
 
     <!-- Timeline -->
     <div
-      class="relative grid grid-cols-1 card-gap md:grid-cols-2 xl:grid-cols-5"
+      class="relative grid grid-cols-1 gap-card md:grid-cols-2 xl:grid-cols-5"
     >
       <!-- Connecting line -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute left-[10%] right-[10%] top-7 hidden h-px bg-linear-to-r from-primary to-secondary xl:block"
+        class="pointer-events-none absolute left-[10%] right-[10%] top-7 hidden h-px bg-primary xl:block"
       />
 
       <!-- Steps -->
       <article
-        v-for="step in home.steps"
+        v-for="step in process.steps"
         :key="step.n"
         class="relative flex min-w-0 items-start gap-3 sm:gap-4 xl:flex-col xl:items-stretch"
         :class="{
@@ -42,9 +42,7 @@ const home = computed(() => content.value.home.process);
         <div
           class="relative z-10 text-xl shadow-md shadow-black/20 flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-semibold xl:mx-auto"
           :class="
-            step.featured
-              ? 'bg-secondary text-white'
-              : 'bg-bg-light text-primary'
+            step.featured ? 'bg-secondary text-white' : 'bg-light text-primary'
           "
         >
           {{ step.n }}
@@ -56,16 +54,11 @@ const home = computed(() => content.value.home.process);
           :class="step.featured ? 'bg-secondary' : ''"
         >
           <!-- Icon -->
-          <div
-            class="size-11 shrink-0 rounded-xl flex justify-center items-center shadow-sm shadow-black/20"
-            :class="
-              step.featured
-                ? 'bg-white/10 text-white'
-                : 'bg-bg-light text-primary'
-            "
-          >
-            <Icon :name="step.i" class="size-6" />
-          </div>
+          <SharedIconBox
+            :name="step.i"
+            size="h4"
+            :variant="step.featured ? 'primary' : 'light'"
+          />
 
           <!-- Content -->
           <h4 :class="step.featured ? 'text-white' : 'text-secondary'">

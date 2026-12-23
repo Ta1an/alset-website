@@ -1,16 +1,15 @@
 <script setup lang="ts">
 const content = useContent();
 
-useSeoMeta({
-  title: () => `${content.value.nav.cases} — Alset Certification`,
-  robots: "noindex, follow",
-});
+const cases = computed(() => content.value.cases);
 </script>
 
 <template>
-  <SharedComingSoon
-    :page-name="content.nav.cases"
-    :description="content.cases.comingSoon"
-    icon="tabler:briefcase"
-  />
+  <div class="flex flex-col section-gap">
+    <CasesHeroSection />
+
+    <CasesCatalogSection />
+
+    <SharedCTASection v-bind="cases.cta" />
+  </div>
 </template>

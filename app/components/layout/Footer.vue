@@ -37,10 +37,10 @@ const countries = ["kz", "ru", "by", "am", "kg"];
 </script>
 
 <template>
-  <footer class="bg-secondary shadow-s flex flex-col py-8">
+  <footer class="bg-secondary flex flex-col py-8">
     <!-- Main footer -->
     <div
-      class="grid grid-cols-1 border-b border-white/10 pb-8 sm:pb-10 md:grid-cols-2 lg:grid-cols-[1fr_0.55fr_0.75fr] section-gap"
+      class="grid grid-cols-1 border-b border-white/10 pb-8 sm:pb-10 md:grid-cols-2 lg:grid-cols-[1fr_0.55fr_0.75fr] gap-section"
     >
       <!-- Brand -->
       <div class="flex flex-col items-start gap-4 sm:gap-5">
@@ -56,7 +56,7 @@ const countries = ["kz", "ru", "by", "am", "kg"];
           />
         </NuxtLink>
 
-        <p class="max-w-sm text-sm leading-relaxed text-text-light-muted">
+        <p class="max-w-sm text-sm leading-relaxed text-white/75">
           {{ footer.description }}
         </p>
 
@@ -71,7 +71,7 @@ const countries = ["kz", "ru", "by", "am", "kg"];
             />
           </div>
 
-          <span class="text-xs text-text-light-muted">
+          <span class="text-xs text-white/75">
             {{ footer.coverage }}
           </span>
         </div>
@@ -91,7 +91,7 @@ const countries = ["kz", "ru", "by", "am", "kg"];
             v-for="link in links"
             :key="link.to"
             :to="link.to"
-            class="group inline-flex items-center gap-2 text-sm text-text-light-muted transition-colors duration-200 hover:text-white"
+            class="group inline-flex items-center gap-2 text-sm text-white/75 transition-colors duration-200 hover:text-white"
             exact-active-class="text-white font-medium"
           >
             {{ link.label }}
@@ -107,7 +107,7 @@ const countries = ["kz", "ru", "by", "am", "kg"];
           {{ footer.contactTitle }}
         </h3>
 
-        <p class="max-w-xs text-sm leading-relaxed text-text-light-muted">
+        <p class="max-w-xs text-sm leading-relaxed text-white/75">
           {{ footer.contactDescription }}
         </p>
 
@@ -129,12 +129,12 @@ const countries = ["kz", "ru", "by", "am", "kg"];
     <div
       class="flex flex-col items-start justify-between gap-3 pt-6 sm:flex-row sm:items-center sm:pt-7"
     >
-      <p class="m-0 text-xs text-text-light-muted">
+      <p class="text-xs text-white/75">
         © {{ year }} Alset Certification.
         {{ footer.rights }}
       </p>
 
-      <span class="text-xs font-medium tracking-widest text-text-light-muted">
+      <span class="text-xs font-medium tracking-widest text-white/75">
         ALSET CERTIFICATION
       </span>
     </div>

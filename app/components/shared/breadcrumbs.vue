@@ -34,7 +34,7 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => [
 <template>
   <nav
     v-if="breadcrumbs.length"
-    :aria-label="content.common.breadcrumbs"
+    :aria-label="content.breadcrumbs"
     class="text-sm text-text-muted"
   >
     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">

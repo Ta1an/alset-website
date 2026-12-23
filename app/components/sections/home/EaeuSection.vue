@@ -20,10 +20,10 @@ const otherCountries = computed(() =>
 <template>
   <section
     id="eaeu"
-    class="grid lg:grid-cols-2 section-gap bg-surface shadow-lg shadow-black/20"
+    class="grid lg:grid-cols-2 gap-section bg-surface shadow-lg"
   >
     <!-- Left content -->
-    <div class="flex flex-col content-gap">
+    <div class="flex flex-col gap-content">
       <!-- Section heading -->
       <div class="flex flex-col items-start gap-4 sm:gap-5">
         <SharedEyebrow :text="eaeu.eyebrow" />
@@ -57,7 +57,7 @@ const otherCountries = computed(() =>
             {{ stat.n }}
           </span>
 
-          <span class="text-sm text-text-muted">
+          <span class="text-sm text-muted">
             {{ stat.l }}
           </span>
         </div>
@@ -146,7 +146,7 @@ const otherCountries = computed(() =>
       </div>
 
       <!-- EAEU countries -->
-      <div class="grid grid-cols-2 card-gap">
+      <div class="grid grid-cols-2 gap-card">
         <article
           v-for="country in otherCountries"
           :key="country.code"
@@ -171,7 +171,7 @@ const otherCountries = computed(() =>
               {{ country.name }}
             </h4>
 
-            <span class="text-xs sm:text-sm text-text-muted">
+            <span class="text-xs sm:text-sm text-muted">
               {{ eaeu.coverageLabel }}
             </span>
           </div>
@@ -183,7 +183,7 @@ const otherCountries = computed(() =>
     <div class="flex items-start gap-3 border-t border-border pt-4">
       <Icon name="tabler:info-circle" class="size-5 shrink-0 text-primary" />
 
-      <p class="text-xs sm:text-sm text-text-muted leading-relaxed">
+      <p class="text-xs sm:text-sm text-muted leading-relaxed">
         {{ eaeu.note }}
       </p>
     </div>

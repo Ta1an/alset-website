@@ -1,0 +1,5 @@
+@layer components {
+  .card {
+    @apply bg-neutral rounded-outer p-card shadow-md;
+  }
+}

@@ -2,35 +2,35 @@
 const localePath = useLocalePath();
 const content = useContent();
 
-const home = computed(() => content.value.home.advantages);
+const advantages = computed(() => content.value.home.advantages);
 </script>
 
 <template>
   <section
     id="advantages"
-    class="grid grid-cols-1 lg:grid-cols-2 section-gap items-center"
+    class="grid grid-cols-1 lg:grid-cols-2 gap-section items-center"
   >
     <!-- Left content -->
-    <div class="flex flex-col content-gap items-start">
+    <div class="flex flex-col gap-content items-start">
       <!-- Section heading -->
       <div class="flex flex-col gap-4 sm:gap-5">
-        <SharedEyebrow :text="home.eyebrow" />
+        <SharedEyebrow :text="advantages.eyebrow" />
 
         <h2>
-          {{ home.title }}
+          {{ advantages.title }}
           <span class="text-primary">
-            {{ home.titleHighlight }}
+            {{ advantages.titleHighlight }}
           </span>
         </h2>
 
         <p class="max-w-xl">
-          {{ home.subtitle }}
+          {{ advantages.subtitle }}
         </p>
       </div>
 
       <!-- CTA -->
       <NuxtLink :to="localePath('/contacts')" class="button btn-primary group">
-        {{ home.ctaBtn }}
+        {{ advantages.ctaBtn }}
 
         <Icon
           name="tabler:arrow-up-right"
@@ -41,21 +41,21 @@ const home = computed(() => content.value.home.advantages);
       <!-- Additional note -->
       <div class="flex items-center gap-3 border-t border-border pt-4">
         <div
-          class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary shadow-sm shadow-black/20"
+          class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary shadow-sm"
         >
           <Icon name="tabler:shield-check" class="size-5" />
         </div>
 
-        <p class="text-sm text-text-muted">
-          {{ home.note }}
+        <p class="text-sm">
+          {{ advantages.note }}
         </p>
       </div>
     </div>
 
     <!-- Advantages grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 card-gap">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-card">
       <article
-        v-for="(item, index) in home.advantages"
+        v-for="(item, index) in advantages.advantages"
         :key="item.n"
         class="card flex flex-col gap-3 sm:gap-4 transition-colors duration-300 hover:border-primary/30"
         :class="{
@@ -64,13 +64,9 @@ const home = computed(() => content.value.home.advantages);
       >
         <!-- Card header -->
         <div class="flex items-center justify-between">
-          <div
-            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-bg-light shadow-sm shadow-black/20 text-primary"
-          >
-            <Icon :name="item.icon" class="size-6" />
-          </div>
+          <SharedIconBox :name="item.icon" size="h4" />
 
-          <span class="text-sm font-semibold tracking-widest text-text-muted">
+          <span class="text-sm font-semibold tracking-widest text-muted">
             {{ item.n }}
           </span>
         </div>

@@ -12,7 +12,7 @@ useSeoMeta({
 
 <template>
   <section
-    class="top-section grid grid-cols-1 items-center section-gap lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]"
+    class="top-section grid grid-cols-1 items-center gap-section lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]"
   >
     <!-- Heading -->
     <div class="flex flex-col gap-4 sm:gap-5">
@@ -59,28 +59,23 @@ useSeoMeta({
         class="group grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 py-5 transition-colors duration-300 hover:bg-primary/5 sm:gap-4 sm:py-6 md:px-5 lg:px-8"
       >
         <!-- Number -->
-        <span
-          class="text-xs font-medium tracking-widest text-text-muted sm:text-sm"
-        >
+        <span class="text-xs font-medium tracking-widest text-muted sm:text-sm">
           {{ String(Number(index) + 1).padStart(2, "0") }}
         </span>
 
         <!-- Icon -->
-        <div
-          class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-bg-light text-primary shadow-sm transition-colors duration-300 group-hover:bg-primary/10 sm:size-14"
-        >
-          <Icon :name="item.icon" class="size-6 sm:size-7" />
-        </div>
+        <SharedIconBox
+          :name="item.icon"
+          class="transition-colors duration-300 group-hover:bg-primary/10"
+        />
 
         <!-- Text -->
         <div class="flex min-w-0 flex-col gap-1">
-          <span
-            class="font-heading text-base font-semibold"
-          >
+          <span class="font-heading text-base font-semibold">
             {{ item.title }}
           </span>
 
-          <span class="text-sm leading-relaxed text-text-muted">
+          <span class="text-sm leading-relaxed text-muted">
             {{ item.description }}
           </span>
         </div>

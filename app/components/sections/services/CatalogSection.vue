@@ -6,7 +6,7 @@ const catalog = computed(() => content.value.services.catalog);
 </script>
 
 <template>
-  <section id="catalog" class="flex flex-col section-gap scroll-mt-28">
+  <section id="catalog" class="flex flex-col gap-section scroll-mt-28">
     <!-- Section heading -->
     <div class="flex flex-col items-start gap-4 sm:gap-5">
       <SharedEyebrow :text="catalog.eyebrow" />
@@ -21,7 +21,7 @@ const catalog = computed(() => content.value.services.catalog);
     </div>
 
     <!-- Services grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 card-gap">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-card">
       <NuxtLink
         v-for="(item, index) in catalog.items"
         :key="item.slug"
@@ -30,15 +30,10 @@ const catalog = computed(() => content.value.services.catalog);
       >
         <!-- Card header -->
         <div class="flex items-center justify-between gap-4">
-          <div
-            class="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-xl bg-bg-light text-primary shadow-sm shadow-black/20 transition-colors duration-300 group-hover:bg-primary/10"
-          >
-            <Icon
-              :name="item.icon"
-              class="size-6 sm:size-7"
-              aria-hidden="true"
-            />
-          </div>
+          <SharedIconBox
+            :name="item.icon"
+            class="transition-colors duration-300 group-hover:bg-primary/10"
+          />
 
           <span
             class="text-xs sm:text-sm font-medium tracking-widest text-text-muted"

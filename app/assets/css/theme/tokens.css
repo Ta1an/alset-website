@@ -1,0 +1,54 @@
+:root {
+  /* Backgrounds */
+  --dark: oklch(94% 0 256);
+  --neutral: oklch(97% 0 256);
+  --light: oklch(100% 0 271);
+  --surface: oklch(93% 0.01 253);
+
+  /* Typography */
+  --foreground: oklch(31% 0.06 258);
+  --muted: oklch(52% 0.04 258);
+
+  /* Accent */
+  --secondary: oklch(31% 0.06 258);
+  --primary: oklch(44% 0.1 257);
+
+  /* Borders */
+  --border: oklch(80% 0.05 258);
+
+  /* Gradients */
+  --gradient: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 50%);
+
+  /* Layout */
+  --gutter: clamp(1rem, 5vw, 5rem);
+  --y-padding: clamp(3rem, 5vw, 5rem);
+
+  --x--padding: max(var(--gutter), calc((100% - 1560px) / 2));
+  --card-padding: min(2rem, 6%);
+}
+
+@theme inline {
+  /* Colors */
+  --color-dark: var(--dark);
+  --color-neutral: var(--neutral);
+  --color-light: var(--light);
+  --color-surface: var(--surface);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+
+  --color-border: var(--border);
+
+  --color-gradient: var(--gradient);
+
+  /* Border radius */
+  --radius-outer: 1.5rem;
+  --radius-inner: max(0.75rem, calc(var(--radius-outer) - var(--card-padding)));
+
+  /* Fonts */
+  --font-heading: "Onest", sans-serif;
+  --font-body: "Inter", sans-serif;
+}

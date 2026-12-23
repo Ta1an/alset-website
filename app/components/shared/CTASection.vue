@@ -17,7 +17,7 @@ const localePath = useLocalePath();
 <template>
   <section>
     <div
-      class="relative isolate flex flex-col items-start justify-between content-gap overflow-hidden rounded-outer bg-linear-to-br from-secondary to-primary p-7 sm:p-10 md:p-12 lg:flex-row lg:items-center lg:p-14 shadow-lg shadow-black/20"
+      class="relative isolate flex flex-col items-start justify-between gap-content overflow-hidden rounded-outer bg-linear-to-br from-secondary to-primary p-7 sm:p-10 md:p-12 lg:flex-row lg:items-center lg:p-14 shadow-lg"
     >
       <!-- Background decorations -->
       <div
@@ -55,7 +55,7 @@ const localePath = useLocalePath();
           {{ props.title }}
         </h2>
 
-        <p class="max-w-xl text-text-light-muted">
+        <p class="max-w-xl text-white/75">
           {{ props.subtitle }}
         </p>
       </div>

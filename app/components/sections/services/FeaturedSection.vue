@@ -10,10 +10,10 @@ const countries = computed(() => content.value.home.eaeu.countries);
 <template>
   <section id="featured" class="scroll-mt-28">
     <div
-      class="relative isolate grid grid-cols-1 items-center overflow-hidden rounded-outer bg-secondary px-5 py-9 section-gap sm:p-10 lg:grid-cols-2 lg:p-12"
+      class="relative isolate grid grid-cols-1 items-center overflow-hidden rounded-outer bg-secondary px-5 py-9 gap-section sm:p-10 lg:grid-cols-2 lg:p-12"
     >
       <!-- Left content -->
-      <div class="flex flex-col items-start content-gap">
+      <div class="flex flex-col items-start gap-content">
         <!-- Section heading -->
         <div class="flex flex-col gap-4 sm:gap-5">
           <SharedEyebrow :text="featured.eyebrow" variant="light" />
@@ -40,7 +40,7 @@ const countries = computed(() => content.value.home.eaeu.countries);
             >
               <Icon
                 :name="`flag:${country.code}-4x3`"
-                class="h-5 w-7 rounded-sm shadow-sm shadow-black/20"
+                class="h-5 w-7 rounded-sm shadow-sm"
                 aria-hidden="true"
               />
             </span>
@@ -81,15 +81,7 @@ const countries = computed(() => content.value.home.eaeu.countries);
             class="flex items-start gap-3 py-4 first:pt-0 last:pb-0 sm:gap-4 sm:py-5"
           >
             <!-- Icon -->
-            <div
-              class="flex size-11 shadow-sm shadow-black/20 shrink-0 items-center justify-center rounded-xl bg-white/8 sm:size-12"
-            >
-              <Icon
-                :name="item.icon"
-                class="size-6 text-white/80"
-                aria-hidden="true"
-              />
-            </div>
+            <SharedIconBox :name="item.icon" size="h4" variant="primary" />
 
             <!-- Content -->
             <div class="flex flex-col gap-1">
@@ -97,7 +89,7 @@ const countries = computed(() => content.value.home.eaeu.countries);
                 {{ item.title }}
               </h4>
 
-              <p class="text-sm text-white/70">
+              <p class="text-sm text-white/75">
                 {{ item.description }}
               </p>
             </div>

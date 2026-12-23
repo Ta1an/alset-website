@@ -8,10 +8,10 @@ const clients = computed(() => content.value.services.clients);
 <template>
   <section
     id="clients"
-    class="bg-surface shadow-md shadow-black/20 grid grid-cols-1 items-start lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] section-gap"
+    class="bg-surface shadow-md shadow-black/20 grid grid-cols-1 items-start lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-section"
   >
     <!-- Left content -->
-    <div class="flex flex-col items-start content-gap">
+    <div class="flex flex-col items-start gap-content">
       <!-- Heading group -->
       <div class="flex flex-col items-start gap-4 sm:gap-5">
         <SharedEyebrow :text="clients.eyebrow" />
@@ -51,18 +51,14 @@ const clients = computed(() => content.value.services.clients);
       >
         <!-- Number -->
         <span
-          class="text-xs font-medium tracking-widest text-text-muted sm:text-sm"
+          class="text-xs font-medium tracking-widest text-muted sm:text-sm"
           aria-hidden="true"
         >
           {{ String(Number(index) + 1).padStart(2, "0") }}
         </span>
 
         <!-- Icon -->
-        <div
-          class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/8 text-primary sm:size-12 shadow-sm shadow-black/20"
-        >
-          <Icon :name="item.icon" class="size-5 sm:size-6" aria-hidden="true" />
-        </div>
+        <SharedIconBox :name="item.icon" size="h4" />
 
         <!-- Content -->
         <div class="flex min-w-0 flex-col gap-2">

@@ -2,7 +2,7 @@
 const content = useContent();
 const localePath = useLocalePath();
 
-const home = computed(() => content.value.home.hero);
+const hero = computed(() => content.value.home.hero);
 
 useHead(() => ({
   title: `Alset Certification — ${content.value.nav.home}`,
@@ -24,21 +24,21 @@ const images = [
 </script>
 
 <template>
-  <section class="top-section overflow-hidden grid lg:grid-cols-2 section-gap">
+  <section class="top-section overflow-hidden grid lg:grid-cols-2 gap-section">
     <!-- Left content -->
-    <div class="flex flex-col content-gap">
+    <div class="flex flex-col gap-content">
       <div class="flex flex-col gap-4 sm:gap-5">
-        <SharedEyebrow :text="home.eyebrow" />
+        <SharedEyebrow :text="hero.eyebrow" />
       <h1>
-        {{ home.titleBefore }}
+        {{ hero.titleBefore }}
         <span class="text-primary">
-          {{ home.titleHighlight }}
+          {{ hero.titleHighlight }}
         </span>
-        {{ home.titleAfter }}
+        {{ hero.titleAfter }}
       </h1>
 
       <p class="max-w-xl">
-        {{ home.subtitle }}
+        {{ hero.subtitle }}
       </p>
       </div>
 
@@ -46,7 +46,7 @@ const images = [
       <div class="flex flex-wrap items-center gap-3">
         <div class="flex items-center gap-2">
           <Icon
-            v-for="country in home.coverage.countries"
+            v-for="country in hero.coverage.countries"
             :key="country.code"
             :name="`flag:${country.code}-4x3`"
             :aria-label="country.name"
@@ -56,7 +56,7 @@ const images = [
         </div>
 
         <span class="text-sm font-medium text-secondary">
-          {{ home.coverage.title }}
+          {{ hero.coverage.title }}
         </span>
       </div>
 
@@ -66,7 +66,7 @@ const images = [
           :to="localePath('/contacts')"
           class="button btn-primary group"
         >
-          {{ home.primary }}
+          {{ hero.primary }}
           <Icon
             name="tabler:arrow-right"
             class="transition-transform duration-300 group-hover:translate-x-1"
@@ -74,16 +74,16 @@ const images = [
         </NuxtLink>
 
         <a href="#process" class="button btn-outline">
-          {{ home.secondary }}
+          {{ hero.secondary }}
         </a>
       </div>
 
       <!-- Statistics -->
       <div
-        class="grid grid-cols-3 card-gap border-t border-border pt-4"
+        class="grid grid-cols-3 gap-card border-t border-border pt-4"
       >
         <div
-          v-for="(stat, index) in home.stats"
+          v-for="(stat, index) in hero.stats"
           :key="index"
           class="flex flex-col"
         >
@@ -101,7 +101,7 @@ const images = [
     </div>
 
     <!-- Right visual -->
-    <div class="md:grid grid-cols-2 card-gap hidden">
+    <div class="md:grid grid-cols-2 gap-card hidden">
       <!-- Main image: spans two columns -->
       <div
         class="relative col-span-2 overflow-hidden rounded-3xl shadow-md shadow-black/20 group"
