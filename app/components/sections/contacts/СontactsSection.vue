@@ -129,12 +129,12 @@ function submitForm() {
 
 <template>
   <section
-    class="grid grid-cols-1 items-start lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] section-gap"
+    class="grid grid-cols-1 items-start lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-section"
   >
     <!-- Contact information -->
-    <div class="flex min-w-0 flex-col content-gap">
+    <div class="flex flex-col gap-content">
       <!-- Heading -->
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-4 sm:gap-5">
         <h2>
           {{ contacts.info.title }}
         </h2>
@@ -170,7 +170,7 @@ function submitForm() {
 
           <!-- Contact details -->
           <div class="flex min-w-0 flex-1 flex-col gap-1">
-            <span class="text-sm text-text-muted">
+            <span class="text-sm text-muted">
               {{ channel.title }}
             </span>
 
@@ -178,7 +178,7 @@ function submitForm() {
               {{ channel.value }}
             </span>
 
-            <span class="text-sm text-text-muted">
+            <span class="text-sm text-muted">
               {{ channel.description }}
             </span>
           </div>
@@ -192,15 +192,15 @@ function submitForm() {
         </a>
       </div>
 
-      <p v-else class="text-sm text-text-muted">
+      <p v-else class="text-sm text-muted">
         {{ contacts.info.unavailable }}
       </p>
     </div>
 
     <!-- Contact form -->
-    <div class="card min-w-0 flex flex-col content-gap">
+    <div class="card flex flex-col gap-content">
       <!-- Form heading -->
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-4 sm:gap-5">
         <h2>
           {{ contacts.form.title }}
         </h2>
@@ -210,7 +210,7 @@ function submitForm() {
         </p>
       </div>
 
-      <form class="flex flex-col content-gap" @submit.prevent="submitForm">
+      <form class="flex flex-col gap-content" @submit.prevent="submitForm">
         <!-- Name and phone -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Name -->
@@ -223,7 +223,7 @@ function submitForm() {
             <input
               id="contact-name"
               v-model.trim="form.name"
-              :class="fieldClass"
+              :class="fieldClass  "
               :placeholder="contacts.form.namePlaceholder"
               :aria-invalid="formError"
               :aria-describedby="formError ? 'contact-error' : undefined"

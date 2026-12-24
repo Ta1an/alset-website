@@ -5,11 +5,9 @@ const cases = computed(() => content.value.cases);
 </script>
 
 <template>
-  <div class="flex flex-col section-gap">
-    <CasesHeroSection />
+  <SectionsCasesHeroSection />
 
-    <CasesCatalogSection />
+  <SectionsCasesCatalogSection />
 
-    <SharedCTASection v-bind="cases.cta" />
-  </div>
+  <SharedCTASection v-bind="cases.cta" />
 </template>

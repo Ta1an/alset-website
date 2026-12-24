@@ -79,7 +79,7 @@ const toggleItem = (id: string) => {
           :id="`${uid}-question-${item.id}`"
           :aria-expanded="isOpen(item.id)"
           :aria-controls="`${uid}-answer-${item.id}`"
-          class="flex w-full items-center justify-between p-4 text-left sm:gap-4 sm:p-5"
+          class="flex w-full items-center justify-between gap-4 p-4 text-left sm:gap-4 sm:p-5"
           @click="toggleItem(item.id)"
         >
           <span class="flex items-center gap-3">

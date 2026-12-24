@@ -15,6 +15,10 @@ export default {
     cases: "Кейсы",
     articles: "Статьи",
     contacts: "Контакты",
+    aria: "Мобильная навигация",
+    menuOpen: "Открыть меню",
+    menuClose: "Закрыть меню",
+    language: "Язык сайта",
   },
 
   footer: {

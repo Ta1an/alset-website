@@ -30,13 +30,13 @@ defineProps<{
 <template>
   <section
     id="overview"
-    class="grid grid-cols-1 items-start section-gap scroll-mt-28"
+    class="grid grid-cols-1 items-start gap-section scroll-mt-28"
     :class="{
       'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]': facts,
     }"
   >
     <!-- Left content -->
-    <div class="flex flex-col content-gap">
+    <div class="flex flex-col gap-content">
       <!-- Section heading -->
       <div class="flex max-w-4xl flex-col items-start gap-4 sm:gap-5">
         <SharedEyebrow :text="eyebrow" />
@@ -77,7 +77,7 @@ defineProps<{
 
           <p class="text-base">
             {{ note.description }}
-          </p>  
+          </p>
         </div>
       </div>
     </div>
@@ -86,11 +86,7 @@ defineProps<{
     <aside v-if="facts" class="card flex flex-col gap-4 sm:gap-5">
       <!-- Facts header -->
       <div class="flex items-center gap-3">
-        <div
-          class="flex size-11 shadow-sm shadow-black/20 shrink-0 items-center justify-center rounded-xl bg-primary/8 text-primary sm:size-12"
-        >
-          <Icon :name="facts.icon" class="size-6" aria-hidden="true" />
-        </div>
+        <SharedIconBox :name="facts.icon" size="h4" />
 
         <h4>
           {{ facts.title }}
@@ -104,13 +100,11 @@ defineProps<{
           :key="item.id"
           class="flex flex-col gap-1.5 py-3.5 last:pb-0 sm:py-4"
         >
-          <dt class="text-xs font-medium text-text-muted sm:text-sm">
+          <dt class="text-xs font-medium text-muted sm:text-sm">
             {{ item.label }}
           </dt>
 
-          <dd
-            class="font-medium text-base"
-          >
+          <dd class="font-medium text-base">
             {{ item.value }}
           </dd>
         </div>

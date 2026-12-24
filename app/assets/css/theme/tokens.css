@@ -48,6 +48,8 @@
   --radius-outer: 1.5rem;
   --radius-inner: max(0.75rem, calc(var(--radius-outer) - var(--card-padding)));
 
+  --inset-shadow-md: inset 0 2px 4px rgb(0 0 0 / 0.2);
+
   /* Fonts */
   --font-heading: "Onest", sans-serif;
   --font-body: "Inter", sans-serif;

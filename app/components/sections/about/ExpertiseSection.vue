@@ -8,12 +8,12 @@ const expertise = computed(() => content.value.about.expertise);
 <template>
   <section
     id="expertise"
-    class="grid grid-cols-1 items-start section-gap scroll-mt-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
+    class="grid grid-cols-1 items-start gap-section scroll-mt-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
   >
     <!-- Left content -->
-    <div class="flex min-w-0 flex-col items-start content-gap">
+    <div class="flex min-w-0 flex-col items-start gap-content">
       <!-- Section heading -->
-      <div class="flex flex-col items-start gap-3 sm:gap-4">
+      <div class="flex flex-col items-start gap-4 sm:gap-5">
         <SharedEyebrow :text="expertise.eyebrow" />
 
         <h2>
@@ -30,10 +30,7 @@ const expertise = computed(() => content.value.about.expertise);
       </div>
 
       <!-- Services link -->
-      <NuxtLink
-        :to="localePath('/services')"
-        class="group inline-flex items-center gap-2 font-medium text-primary transition-colors duration-300 hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-      >
+      <NuxtLink :to="localePath('/services')" class="button btn-outline">
         {{ expertise.btn }}
 
         <Icon
@@ -60,11 +57,11 @@ const expertise = computed(() => content.value.about.expertise);
 
         <!-- Content -->
         <div class="flex flex-col gap-2 sm:gap-3">
-          <h3 class="text-lg font-semibold leading-snug text-navy sm:text-xl">
+          <h4>
             {{ item.title }}
-          </h3>
+          </h4>
 
-          <p class="text-sm leading-relaxed text-text-muted sm:text-base">
+          <p class="text-base">
             {{ item.description }}
           </p>
         </div>

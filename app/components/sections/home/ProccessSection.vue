@@ -67,7 +67,7 @@ const process = computed(() => content.value.home.process);
 
           <p
             class="text-sm"
-            :class="step.featured ? 'text-white/80' : 'text-text-muted'"
+            :class="step.featured ? 'text-white/80' : 'text-muted'"
           >
             {{ step.d }}
           </p>

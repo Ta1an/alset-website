@@ -41,8 +41,6 @@ export default {
 
         description:
           "Assessment of a multi-ingredient formulation, documentation preparation and state registration support.",
-
-        featured: true,
       },
       {
         id: "collagen-complex",

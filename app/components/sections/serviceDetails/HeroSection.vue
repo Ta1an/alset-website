@@ -34,10 +34,10 @@ const localePath = useLocalePath();
 
 <template>
   <section
-    class="top-section grid grid-cols-1 items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] section-gap"
+    class="top-section grid grid-cols-1 items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-section"
   >
     <!-- Left content -->
-    <div class="flex flex-col items-start content-gap">
+    <div class="flex flex-col items-start gap-content">
       <!-- Breadcrumbs -->
       <SharedBreadcrumbs
         :items="[
@@ -83,7 +83,7 @@ const localePath = useLocalePath();
 
     <!-- Right visual -->
     <div
-      class="relative flex flex-col overflow-hidden rounded-outer bg-secondary shadow-md shadow-black/20"
+      class="relative flex flex-col overflow-hidden rounded-outer bg-secondary shadow-md"
     >
       <!-- Service image -->
       <div v-if="visual.image" class="relative aspect-3/2 overflow-hidden">

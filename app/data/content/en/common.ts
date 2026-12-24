@@ -15,6 +15,10 @@ export default {
     cases: "Cases",
     articles: "Materials",
     contacts: "Contacts",
+    aria: "Mobile navigation",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    language: "Website language",
   },
 
   footer: {

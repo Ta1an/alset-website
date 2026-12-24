@@ -7,21 +7,21 @@ const approach = computed(() => content.value.about.approach);
 <template>
   <section id="approach" class="scroll-mt-28">
     <div
-      class="relative isolate grid grid-cols-1 items-start overflow-hidden rounded-outer bg-secondary section-gap p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:p-10 xl:p-14"
+      class="relative isolate grid grid-cols-1 items-start overflow-hidden rounded-outer bg-secondary gap-section p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:p-10 xl:p-14"
     >
       <!-- Left content -->
-      <div class="flex min-w-0 flex-col items-start gap-4 sm:gap-6">
+      <div class="flex min-w-0 flex-col items-start gap-4 sm:gap-5">
         <SharedEyebrow :text="approach.eyebrow" variant="light" />
 
         <h2 class="text-white">
           {{ approach.title }}
 
-          <span class="mt-1 block text-white/65">
+          <span class="block text-white/65">
             {{ approach.titleHighlight }}
           </span>
         </h2>
 
-        <p class="max-w-xl leading-relaxed text-white/75">
+        <p class="max-w-xl text-white/75">
           {{ approach.subtitle }}
         </p>
       </div>
@@ -47,9 +47,7 @@ const approach = computed(() => content.value.about.approach);
           <div class="flex min-w-0 flex-col gap-2 sm:gap-3">
             <!-- Heading -->
             <div class="flex items-start justify-between gap-4">
-              <h3
-                class="text-lg font-semibold leading-snug text-white sm:text-xl"
-              >
+              <h3 class="text-white">
                 {{ item.title }}
               </h3>
 
@@ -61,7 +59,7 @@ const approach = computed(() => content.value.about.approach);
             </div>
 
             <!-- Description -->
-            <p class="text-sm leading-relaxed text-white/75 sm:text-base">
+            <p class="text-white/75 text-base">
               {{ item.description }}
             </p>
           </div>

@@ -17,13 +17,13 @@
 }
 
 @utility top-section {
-  @apply pt-24;
+  @apply pt-28;
 
   @variant sm {
-    @apply pt-28;
+    @apply pt-32;
   }
 
   @variant lg {
-    @apply pt-32;
+    @apply pt-40;
   }
 }

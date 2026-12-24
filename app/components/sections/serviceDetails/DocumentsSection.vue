@@ -29,10 +29,7 @@ const localePath = useLocalePath();
 </script>
 
 <template>
-  <section
-    id="documents"
-    class="flex flex-col section-gap scroll-mt-28"
-  >
+  <section id="documents" class="flex flex-col gap-section scroll-mt-28">
     <!-- Section heading -->
     <div class="flex max-w-4xl flex-col items-start gap-4 sm:gap-5">
       <SharedEyebrow :text="eyebrow" />
@@ -40,10 +37,7 @@ const localePath = useLocalePath();
       <h2>
         {{ title }}
 
-        <span
-          v-if="titleHighlight"
-          class="text-primary"
-        >
+        <span v-if="titleHighlight" class="text-primary">
           {{ titleHighlight }}
         </span>
       </h2>
@@ -57,29 +51,19 @@ const localePath = useLocalePath();
     <div
       class="grid grid-cols-1 items-start"
       :class="{
-        'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] section-gap':
+        'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] gap-section':
           assistance,
       }"
     >
       <!-- Documents list -->
-      <div
-        class="flex flex-col divide-y divide-border border-y border-border"
-      >
+      <div class="flex flex-col divide-y divide-border border-y border-border">
         <article
           v-for="(group, index) in groups"
           :key="group.id"
           class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-5 sm:gap-5 sm:py-7"
         >
           <!-- Group icon -->
-          <div
-            class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/8 text-primary sm:size-12 shadow-sm shadow-black/20"
-          >
-            <Icon
-              :name="group.icon"
-              class="size-5 sm:size-6"
-              aria-hidden="true"
-            />
-          </div>
+          <SharedIconBox :name="group.icon" />
 
           <!-- Group content -->
           <div class="flex flex-col gap-3 sm:gap-4">
@@ -87,7 +71,7 @@ const localePath = useLocalePath();
             <div class="flex items-baseline gap-3">
               <span
                 aria-hidden="true"
-                class="shrink-0 text-base font-medium tracking-widest text-text-muted"
+                class="shrink-0 text-base font-medium tracking-widest text-muted"
               >
                 {{ String(index + 1).padStart(2, "0") }}
               </span>
@@ -128,15 +112,7 @@ const localePath = useLocalePath();
       >
         <!-- Assistance heading -->
         <div class="flex flex-col items-start gap-3 sm:gap-4">
-          <div
-            class="flex size-12 items-center justify-center rounded-xl bg-primary/8 text-primary sm:size-14"
-          >
-            <Icon
-              :name="assistance.icon"
-              class="size-6 sm:size-7"
-              aria-hidden="true"
-            />
-          </div>
+          <SharedIconBox :name="assistance.icon" />
 
           <h3>
             {{ assistance.title }}

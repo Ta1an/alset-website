@@ -5,12 +5,10 @@ const hero = computed(() => content.value.cases.hero);
 </script>
 
 <template>
-  <section class="top-section flex flex-col content-gap">
-    <div
-      class="grid grid-cols-1 items-end section-gap lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"
-    >
+  <section class="top-section grid grid-cols-1 items-end gap-section lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"">
+
       <!-- Heading -->
-      <div class="flex min-w-0 flex-col items-start gap-3 sm:gap-4">
+      <div class="flex min-w-0 flex-col items-start gap-4 sm:gap-5">
         <SharedEyebrow :text="hero.eyebrow" />
 
         <h1>
@@ -23,13 +21,13 @@ const hero = computed(() => content.value.cases.hero);
       </div>
 
       <!-- Description -->
-      <div class="min-w-0 lg:border-l lg:border-border lg:pl-8">
-        <p class="max-w-xl leading-relaxed">
+      <div class="lg:border-l-2 lg:border-primary/30 lg:pl-6">
+        <p class="max-w-xl">
           {{ hero.subtitle }}
         </p>
       </div>
-    </div>
 
-    <div aria-hidden="true" class="w-full border-b border-border" />
+
+    <div aria-hidden="true" class="lg:col-span-2 w-full border-b border-border" />
   </section>
 </template>
