@@ -1,0 +1,1 @@
+import{o as e}from"./Bh7GhJ0j.js";function t(){let t=e().app.baseURL.replace(/\/+$/,``);return e=>/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(e)?e:`${t}/${e.replace(/^\/+/,``)}`}export{t};
