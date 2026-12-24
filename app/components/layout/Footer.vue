@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { useAssetPath } from "~/composables/useAssetPath";
+
 const localePath = useLocalePath();
 const content = useContent();
+const assetPath = useAssetPath();
 
 const year = new Date().getFullYear();
 
@@ -50,7 +53,7 @@ const countries = ["kz", "ru", "by", "am", "kg"];
           :aria-label="`Alset Certification — ${content.nav.home}`"
         >
           <img
-            src="/logos/logo-white.png"
+            :src="assetPath('/logos/logo-white.png')"
             alt="Alset Certification"
             class="h-12 w-auto object-contain"
           />

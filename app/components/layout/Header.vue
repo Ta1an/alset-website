@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { motion, AnimatePresence } from "motion-v";
 import { fadeDown } from "@/utils/motion";
+import { useAssetPath } from "~/composables/useAssetPath";
 
 const { locale } = useI18n();
 const localePath = useLocalePath();
 const switchLocalePath = useSwitchLocalePath();
+const assetPath = useAssetPath();
 
 const route = useRoute();
 const content = useContent();
@@ -108,7 +110,7 @@ onBeforeUnmount(() => {
         @click="closeMenu"
       >
         <img
-          src="/logos/logo.png"
+          :src="assetPath('/logos/logo.png')"
           alt="Alset Certification"
           class="block h-[clamp(2.25rem,2.5vw,5rem)]"
         />

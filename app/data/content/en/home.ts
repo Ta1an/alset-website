@@ -19,6 +19,21 @@ export default {
       { n: "10", l: "partner laboratories" },
     ],
 
+    images: [
+      {
+        src: "/images/hero-1.jpg",
+        alt: "A bottle of a dietary supplement",
+      },
+      {
+        src: "/images/hero-2.jpg",
+        alt: "Capsules and product samples",
+      },
+      {
+        src: "/images/hero-3.jpg",
+        alt: "Documents for the registration of dietary supplements",
+      },
+    ],
+
     coverage: {
       title: "One certificate — five EAEU countries",
       countries: [

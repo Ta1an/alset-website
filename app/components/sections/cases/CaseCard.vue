@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useAssetPath } from '~/composables/useAssetPath';
+
+const assetPath = useAssetPath();
 type CaseItem = {
   id: string;
   category: string;
@@ -30,7 +33,7 @@ defineProps<{
     <div class="relative h-52 overflow-hidden bg-light sm:h-60">
       <img
         v-if="item.image"
-        :src="item.image.src"
+        :src="assetPath(item.image.src)"
         :alt="item.image.alt"
         class="size-full object-contain"
         loading="lazy"

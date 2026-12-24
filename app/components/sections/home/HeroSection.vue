@@ -1,26 +1,15 @@
 <script setup lang="ts">
+import { useAssetPath } from "~/composables/useAssetPath";
+
 const content = useContent();
 const localePath = useLocalePath();
+const assetPath = useAssetPath();
 
 const hero = computed(() => content.value.home.hero);
 
 useHead(() => ({
   title: `Alset Certification — ${content.value.nav.home}`,
 }));
-const images = [
-  {
-    src: "/images/hero-1.jpg",
-    alt: "Флакон биологически активной добавки",
-  },
-  {
-    src: "/images/hero-2.jpg",
-    alt: "Капсулы и образцы продукции",
-  },
-  {
-    src: "/images/hero-3.jpg",
-    alt: "Документы для регистрации БАД",
-  },
-];
 </script>
 
 <template>
@@ -29,17 +18,17 @@ const images = [
     <div class="flex flex-col gap-content">
       <div class="flex flex-col gap-4 sm:gap-5">
         <SharedEyebrow :text="hero.eyebrow" />
-      <h1>
-        {{ hero.titleBefore }}
-        <span class="text-primary">
-          {{ hero.titleHighlight }}
-        </span>
-        {{ hero.titleAfter }}
-      </h1>
+        <h1>
+          {{ hero.titleBefore }}
+          <span class="text-primary">
+            {{ hero.titleHighlight }}
+          </span>
+          {{ hero.titleAfter }}
+        </h1>
 
-      <p class="max-w-xl">
-        {{ hero.subtitle }}
-      </p>
+        <p class="max-w-xl">
+          {{ hero.subtitle }}
+        </p>
       </div>
 
       <!-- EAEU coverage -->
@@ -79,9 +68,7 @@ const images = [
       </div>
 
       <!-- Statistics -->
-      <div
-        class="grid grid-cols-3 gap-card border-t border-border pt-4"
-      >
+      <div class="grid grid-cols-3 gap-card border-t border-border pt-4">
         <div
           v-for="(stat, index) in hero.stats"
           :key="index"
@@ -107,8 +94,8 @@ const images = [
         class="relative col-span-2 overflow-hidden rounded-3xl shadow-md shadow-black/20 group"
       >
         <img
-          :src="images[0]?.src"
-          :alt="images[0]?.alt"
+          :src="assetPath(hero.images[0].src)"
+          :alt="hero.images[0]?.alt"
           class="object-cover h-full w-full"
           fetchpriority="high"
         />
@@ -116,12 +103,12 @@ const images = [
 
       <!-- Secondary images -->
       <div
-        v-for="img in images.slice(1)"
+        v-for="img in hero.images.slice(1)"
         :key="img.src"
         class="relative overflow-hidden rounded-outer shadow-md shadow-black/20"
       >
         <img
-          :src="img.src"
+          :src="assetPath(img.src)"
           :alt="img.alt"
           class="object-cover h-full w-full"
           loading="lazy"

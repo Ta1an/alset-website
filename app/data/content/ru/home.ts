@@ -18,6 +18,21 @@ export default {
       { n: "10", l: "партнёрских лабораторий" },
     ],
 
+    images: [
+      {
+        src: "/images/hero-1.jpg",
+        alt: "Флакон биологически активной добавки",
+      },
+      {
+        src: "/images/hero-2.jpg",
+        alt: "Капсулы и образцы продукции",
+      },
+      {
+        src: "/images/hero-3.jpg",
+        alt: "Документы для регистрации БАД",
+      },
+    ],
+
     coverage: {
       title: "Одно СГР — пять стран ЕАЭС",
       countries: [

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useAssetPath } from "~/composables/useAssetPath";
+
 type HeroVisual = {
   icon: string;
   label: string;
@@ -30,6 +32,7 @@ defineProps<{
 
 const content = useContent();
 const localePath = useLocalePath();
+const assetPath = useAssetPath();
 </script>
 
 <template>
@@ -88,7 +91,7 @@ const localePath = useLocalePath();
       <!-- Service image -->
       <div v-if="visual.image" class="relative aspect-3/2 overflow-hidden">
         <img
-          :src="visual.image.src"
+          :src="assetPath(visual.image.src)"
           :alt="visual.image.alt"
           class="absolute inset-0 h-full w-full object-cover"
           fetchpriority="high"
