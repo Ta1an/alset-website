@@ -7,7 +7,9 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "generate:gh": "cross-env NUXT_APP_BASE_URL=/alset-certification/ nuxt generate",
+    "deploy": "npm run generate:gh && gh-pages -d .output/public --dotfiles"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.5",
@@ -26,5 +28,9 @@
   "allowScripts": {
     "esbuild@0.28.2": true,
     "esbuild@0.25.12": true
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "gh-pages": "^6.3.0"
   }
 }

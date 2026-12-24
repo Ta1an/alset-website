@@ -9,6 +9,36 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
 
+  ssr: true,
+
+  app: {
+    baseURL: process.env.NUXT_APP_BASE_URL || "/",
+  },
+
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+
+      routes: [
+        "/",
+        "/services",
+        "/services/sgr",
+        "/about",
+        "/cases",
+        "/articles",
+        "/contacts",
+
+        "/en",
+        "/en/services",
+        "/en/services/sgr",
+        "/en/about",
+        "/en/cases",
+        "/en/articles",
+        "/en/contacts",
+      ],
+    },
+  },
+
   css: ["@/assets/css/main.css"],
 
   icon: {
