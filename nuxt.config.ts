@@ -2,7 +2,7 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
-  modules: ["@nuxt/icon", "@nuxt/fonts", "@nuxtjs/sitemap", "@nuxtjs/i18n"],
+  modules: ["@nuxt/icon", "@nuxt/fonts", "@nuxtjs/i18n"],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   vite: {
@@ -17,7 +17,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      crawlLinks: true,
+      crawlLinks: false,
 
       routes: [
         "/",
@@ -28,13 +28,13 @@ export default defineNuxtConfig({
         "/articles",
         "/contacts",
 
-        "/en",
-        "/en/services",
-        "/en/services/sgr",
-        "/en/about",
-        "/en/cases",
-        "/en/articles",
-        "/en/contacts",
+        "/ru",
+        "/ru/services",
+        "/ru/services/sgr",
+        "/ru/about",
+        "/ru/cases",
+        "/ru/articles",
+        "/ru/contacts",
       ],
     },
   },
